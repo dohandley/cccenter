@@ -133,6 +133,20 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:'Manrope',syste
 .how ul{margin:4px 0;padding-left:18px}
 .how p{margin:4px 0}
 .fine{font-size:11.5px;color:var(--text-3);margin-top:12px}
+/* L5/L10/L15 recent-games chart: copied from sim.html (Dec 1); keep in step with it */
+.fb{flex:0 0 auto;background:var(--surface);border:1px solid var(--border);color:var(--text-2);border-radius:6px;padding:8px 12px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;white-space:nowrap}
+.fb:hover{border-color:var(--border-h)} .fb.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.bm-h{grid-column:1/-1;padding:8px 0 4px;display:grid;gap:6px}.bm-hc{display:flex;flex-wrap:wrap;gap:4px}.bm-hr{font-size:12.5px}
+.bm-bars{display:flex;gap:3px;align-items:flex-end}.bm-ax{flex:0 0 auto;display:flex;flex-direction:column;align-items:stretch;min-width:22px;padding-right:3px}.bm-ax .v{font:700 10px 'JetBrains Mono',monospace;visibility:hidden}.bm-ax .t{position:relative;height:84px;display:block}.bm-ax .t i{position:absolute;right:0;transform:translateY(50%);font:500 9.5px 'JetBrains Mono',monospace;font-style:normal;color:var(--text-4);line-height:1;white-space:nowrap}.bm-ax .t i.yl{color:var(--text);font-weight:800}.bm-ax .o{font:600 9px 'JetBrains Mono',monospace;margin-top:2px;visibility:hidden}
+.bm-b{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0}
+.bm-b .t{position:relative;display:flex;align-items:flex-end;width:100%;height:84px}
+.bm-b .t::after{content:'';position:absolute;left:-2px;right:-2px;bottom:var(--ln);border-top:1.5px dashed var(--text);opacity:.55}
+.bm-b i{display:block;width:100%;border-radius:3px 3px 0 0}.bm-b i.hit{background:var(--green-text)}.bm-b i.miss{background:var(--red-text,#b91c1c);opacity:.7}
+.bm-b.prior{opacity:.4}.bm-b .v{font:700 10px 'JetBrains Mono',monospace;color:var(--text-2)}.bm-b .v em{font-style:normal;font-weight:500;color:var(--text-4)}.bm-b .t s{position:absolute;left:3px;right:3px;bottom:0;border:1.5px solid var(--text-4);border-bottom:0;border-radius:3px 3px 0 0;opacity:.7;text-decoration:none}.bm-b[data-gl]{cursor:pointer}.bm-b.sel .o{color:var(--text);font-weight:800}.bm-gd{font-size:12px;color:var(--text-2);margin-top:6px;min-height:18px;line-height:1.5}.bm-gd b{color:var(--text)}.bm-b .o{font:600 9px 'JetBrains Mono',monospace;color:var(--text-3);margin-top:2px}
+.bm-dv{font-size:12px;color:var(--text-2)}.bm-dv b{color:var(--text)}.wp{display:grid;gap:5px}.wp-l{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-variant-numeric:tabular-nums}.wp-l>span{display:inline-flex;align-items:center;gap:6px}
+.bm-seg{display:inline-flex;gap:4px;margin-right:10px}
+.dim{color:var(--text-3)}.hslot{grid-column:2/-1;min-width:0}.hslot .bm-h{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:9px 11px;margin-top:4px}.fb{padding:5px 10px}
+@media(max-width:768px){.hslot{grid-column:1/-1}}
 @media(max-width:1000px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.low{grid-template-columns:1fr}}
 @media(max-width:860px){.top,.mid{grid-template-columns:1fr}}
 @media(max-width:768px){.hdr-in{flex-wrap:wrap;padding:12px 16px}.kpis{order:3;width:100%;margin-left:0;flex-wrap:wrap;gap:6px}.body{padding:16px 16px 60px}.nav-in{padding:0 16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.roll-v{font-size:34px}.hm{display:none}.tbl td,.tbl th{padding:8px 7px}.pk{grid-template-columns:40px minmax(0,1fr) auto;gap:4px 8px}.why{grid-column:1/-1}.mo{display:block}.tbl td.pick{white-space:normal}}
@@ -207,6 +221,104 @@ document.getElementById('th').onclick=function(){setTheme(document.documentEleme
 if (/(?:^|;\s*)cc_in=1/.test(document.cookie)) document.getElementById('ownernav').hidden = false;
 
 const $ = id => document.getElementById(id);
+/* ---- L5/L10/L15 recent games (Dec 1): the chart code below is copied from sim.html (histChart and helpers); keep in
+   step with it. Data: the pick's night file (sim/<league>/<night>.json) hist = games before that night, dvp = matchup. */
+const BLD = {hstat: {}, hside: {}, hn: {}}, NIGHT = {}, SLH = {};
+const STATW = {pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: 'Threes', pra: 'Pts+Reb+Ast', pr: 'Pts+Reb', pa: 'Pts+Ast', ra: 'Reb+Ast',
+  pass_yds: 'Pass Yds', pass_att: 'Pass Att', pass_comp: 'Completions', rush_yds: 'Rush Yds', rush_att: 'Rush Att', rec_yds: 'Rec Yds', rec: 'Receptions'};
+const HSTAT = {pts: g => g[4], reb: g => g[5], ast: g => g[6], fg3m: g => g[7], pra: g => g[4] + g[5] + g[6], pr: g => g[4] + g[5], pa: g => g[4] + g[6], ra: g => g[5] + g[6]};
+for (const k of ['pass_yds', 'pass_att', 'pass_comp', 'rush_yds', 'rush_att', 'rec_yds', 'rec']) HSTAT[k] = g => (g[4] && g[4][k]) || 0;
+const HPOT = {fg3m: [g => g[9] && g[9][2], 'attempts'], rec: [g => g[4] && g[4].tgt, 'targets']};
+function gameLine(g, st) {
+  const when = `${esc(g[0])} ${esc(g[2])} ${esc(g[1])}${g[8] ? ' (last season)' : ''}`;
+  if (g[4] && typeof g[4] === 'object') {                     // NFL: stats object
+    const s = g[4], parts = [];
+    if (s.pass_att) parts.push(`${s.pass_comp || 0}/${s.pass_att} passing, ${s.pass_yds || 0} yds`);
+    if (s.rush_att) parts.push(`${s.rush_att} carries, ${s.rush_yds || 0} yds`);
+    if (s.tgt || s.rec) parts.push(`${s.rec || 0} catches on ${s.tgt || 0} targets, ${s.rec_yds || 0} yds`);
+    return `<b>${when}</b> &middot; ${parts.join(' &middot; ') || 'no touches'}`;
+  }
+  const x = g[9];
+  const res = x && x[8] != null ? ` &middot; <span class="${x[8] > x[9] ? 'pos' : 'neg'}">${x[8] > x[9] ? 'W' : 'L'} ${x[8]}&ndash;${x[9]}</span>` : '';
+  return `<b>${when}</b>${res} &middot; ${g[3]} min &middot; <b>${g[4]}</b> pts${x ? ` (${x[0]}-${x[1]} FG, ${g[7]}-${x[2]} 3PT, ${x[3]}-${x[4]} FT)` : ''} &middot; <b>${g[5]}</b> reb &middot; <b>${g[6]}</b> ast${x ? ` &middot; ${x[5]} stl &middot; ${x[6]} blk &middot; ${x[7]} tov` : ''}`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('.bm-b[data-gl]'); if (!b) return; const h = b.closest('.bm-h'), d = h && h.querySelector('.bm-gd'); if (!d) return; h.querySelectorAll('.bm-b.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); d.innerHTML = b.dataset.gl; });
+document.addEventListener('mouseover', e => { const b = e.target.closest('.bm-b[data-gl]'); if (!b || !matchMedia('(hover:hover)').matches) return; const d = b.closest('.bm-h').querySelector('.bm-gd'); if (d && !b.closest('.bm-h').querySelector('.bm-b.sel')) d.innerHTML = b.dataset.gl; });
+function yAxis(max, line) {
+  const raw = max / 4, mag = Math.pow(10, Math.floor(Math.log10(raw || 1))), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(x => x >= raw) || raw;
+  const fmt = v => Number.isInteger(v) ? v : v.toFixed(1), ticks = [];
+  for (let v = 0; v <= max + 1e-9; v += step) if (Math.abs(v - line) / max > 0.05) ticks.push(v);
+  const wd = Math.max(...ticks.map(v => String(fmt(+v.toFixed(2))).length), String(fmt(line)).length) * 6.4 + 6;
+  return `<div class="bm-ax" aria-hidden="true" style="width:${wd}px"><span class="v">&nbsp;</span><span class="t">${ticks.map(v => `<i style="bottom:${v / max * 100}%">${fmt(+v.toFixed(2))}</i>`).join('')}<i class="yl" style="bottom:${line / max * 100}%">${fmt(line)}</i></span><span class="o">&nbsp;</span></div>`;
+}
+const nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
+const POSW = {G: 'guards', F: 'forwards', C: 'centers', QB: 'QBs', RB: 'RBs', WR: 'WRs', TE: 'TEs'};
+function dvpLine(D, st, sd) {
+  // One player at this position (ESPN G/F/C, 20+ min) against tonight's opponent, plus the position per 48 min; rank by per 48 (1 = most).
+  const v = D && D.s && D.s[st];
+  if (!v) return '';
+  const f1 = x => x == null ? x : (+x).toFixed(1), [avg, rk, n, la, p48, la48] = v.map((x, i) => i === 1 || i === 2 ? x : f1(x)), soft = rk <= Math.round(D.t / 3), hard = rk > D.t - Math.round(D.t / 3);
+  const good = sd === 'Over' ? soft : hard, bad = sd === 'Over' ? hard : soft;
+  // Lower half reads as "fewest" (29th most = 2nd fewest), and a colored rank says which side it helps (Nov 11).
+  const rank = rk === 1 ? 'most in the league' : rk === D.t ? 'fewest in the league' : rk <= D.t / 2 ? `${nth(rk)} most of ${D.t}` : `${nth(D.t - rk + 1)} fewest of ${D.t}`;
+  const tip = good ? ` &middot; helps the ${sd}` : bad ? ` &middot; works against the ${sd}` : '';
+  const pw = POSW[D.p] || esc(D.p), sw = esc((STATW[st] || st).replace('Points', 'Pts').replace('Rebounds', 'Reb').replace('Assists', 'Ast').replace('Threes', '3PM'));
+  // Each number sits next to its own league average (Nov 19, Dylan read "34.2 ... league 32.0 / 32.8" as a contradiction).
+  const lg = x => ` <span class="dim">(league ${x})</span>`, two = p48 != null && p48 !== avg;
+  return `<div class="bm-dv">vs <b>${esc(D.o)}</b>: ${pw} average <b>${avg}</b> ${sw}${lg(la)}${two ? ` &middot; ${p48} ${D.u ? esc(D.u) : 'per 48 min'}${la48 != null ? lg(la48) : ''}` : ''} &middot; <span class="${good ? 'pos' : bad ? 'neg' : ''}">${rank}${tip}</span> <span class="dim">&middot; ${n} ${pw.replace(/s$/, '')} game${n === 1 ? '' : 's'}, ${D.f ? esc(D.f) : '20+ min'}</span></div>`;
+}
+function histChart(key, xs, side, ck, HH, DD) {
+  // Recent games for one player: bars for the chosen stat, the line across, green = the chosen side cleared it.
+  // ck keys the chart's own toggles (side, window, stat): the player in the leg list, or one leg on the slip.
+  ck = ck || key;
+  const H = (HH || (BLD.d && BLD.d.current && BLD.d.current.hist) || {})[key];
+  const DV = (DD || (BLD.d && BLD.d.current && BLD.d.current.dvp) || {})[key];
+  if (!H || !H.length) return `<div class="bm-h dim">No recent games on file.</div>`;
+  const stats = [...new Set(xs.map(l => l.stat))].filter(st => HSTAT[st]);
+  const st = stats.includes(BLD.hstat[ck]) ? BLD.hstat[ck] : stats[0];
+  if (!st) return '';
+  const sd = BLD.hside[ck] || side || 'Over', n = BLD.hn[ck] || 10;
+  const line = xs.find(l => l.stat === st).line, f = HSTAT[st];
+  const hit = v => sd === 'Over' ? v > line : v < line;
+  const games = H.slice(0, n), vals = games.map(f), hits = vals.filter(hit).length;
+  const pf = HPOT[st] && games.some(g => HPOT[st][0](g)) ? HPOT[st] : null, pot = g => pf ? (pf[0](g) || 0) : 0;
+  const max = Math.max(line * 1.4, ...vals, ...games.map(pot), 1), gs = games.slice().reverse(), vv = vals.slice().reverse();
+  const bars = gs.map((g, i) => `<div class="bm-b${g[8] ? ' prior' : ''}" data-gl="${esc(gameLine(g, st))}" title="${esc(g[0])} ${esc(g[2])} ${esc(g[1])} · ${vv[i]} ${esc(STATW[st] || st)}${pf ? ` on ${pot(g)} ${pf[1]}` : ''}${g[3] != null ? ` · ${g[3]} min` : ''}${g[8] ? ' · last season' : ''}">
+      <span class="v">${vv[i]}${pf ? `<em>/${pot(g)}</em>` : ''}</span><span class="t">${pf ? `<s style="height:${Math.max(3, pot(g) / max * 100)}%"></s>` : ''}<i class="${hit(vv[i]) ? 'hit' : 'miss'}" style="height:${Math.max(3, vv[i] / max * 100)}%"></i></span><span class="o">${esc(g[1])}</span></div>`).join('');
+  const prior = games.some(g => g[8]) ? `<span class="dim"> · faded = last season</span>` : '';
+  const short = x => (STATW[x] || x).replace('Points', 'Pts').replace('Rebounds', 'Reb').replace('Assists', 'Ast').replace('Threes', '3PM');
+  const tg = (attr, v, label, on) => `<button type="button" class="fb${on ? ' on' : ''}" data-hk="${esc(ck)}" ${attr}="${esc(v)}" aria-pressed="${!!on}">${label}</button>`;
+  return `<div class="bm-h">${stats.length < 2 ? '' : `<div class="bm-hc">${stats.map(x => tg('data-hs', x, esc(short(x)), x === st)).join('')}</div>`}
+    <div class="bm-hc"><span class="bm-seg">${['Over', 'Under'].map(x => tg('data-hside', x, x, x === sd)).join('')}</span><span class="bm-seg">${[5, 10, 15].map(x => tg('data-hn', x, 'L' + x, x === n)).join('')}</span></div>
+    <div class="bm-hr"><b>${sd} ${line} ${esc(short(st))}</b> &middot; L${n} <b>${hits}/${games.length}</b>${games.length < n ? ` <span class="dim">(only ${games.length} games)</span>` : ''}${prior}</div>${dvpLine(DV, st, sd)}
+    <div class="bm-bars" style="--ln:${line / max * 100}%">${yAxis(max, line)}${bars}</div>
+    <div class="bm-gd">${pf ? `Outline = ${pf[1]} (the chance he had); filled = made. ` : ''}Tap ${matchMedia('(hover:hover)').matches ? 'or hover ' : ''}a bar for that game's full line.</div>
+    <div class="cnote">Recent form${DV ? ' and the matchup are' : ' is'} context: the books price ${DV ? 'them' : 'it'} in${DV ? ' and the sim already adjusts for each team\'s defense' : ''}, so ${DV ? 'they don\'t' : 'it doesn\'t'} change our chance.${DV ? (DV.u ? ' Matchup: the average is one player at the position (QB / RB / WR / TE) who played a real share of the offense\'s snaps that game (QBs and WRs 50%+, TEs 40%+, RBs 30%+), catches or not; the rank is the whole position\'s total per game.' : ' Matchup: the average is one player at the position (ESPN\'s guard / forward / center) with 20+ minutes; the rank is per 48 minutes the position played, every minute counted.') : ''}</div></div>`;
+}
+const nightKey = gid => /^\d{4}_\d\d_/.test(gid) ? `nfl/${gid.slice(0, 4)}-w${gid.slice(5, 7)}` : 'nba/' + gid.slice(0, 10);
+const getNight = k => NIGHT[k] ? Promise.resolve(NIGHT[k]) : fetch(`sim/${k}.json`, {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => (NIGHT[k] = d));
+const htBtn = p => p.market === 'prop' && p.game_id ? `<button class="wbtn" data-hsel="${esc(p.game_id + '~' + p.selection)}">L5/L10/L15</button>` : '';
+const drawH = c => { const o = SLH[c.dataset.ck]; c.innerHTML = histChart(o.key, o.xs, o.side, c.dataset.ck, o.H, o.D); };
+document.addEventListener('click', e => {
+  const tg = e.target.closest('.hslot [data-hside], .hslot [data-hn], .hslot [data-hs]');
+  if (tg) { const k = tg.dataset.hk; if (tg.dataset.hside) BLD.hside[k] = tg.dataset.hside; else if (tg.dataset.hn) BLD.hn[k] = +tg.dataset.hn; else BLD.hstat[k] = tg.dataset.hs; drawH(tg.closest('.hslot')); return; }
+  const b = e.target.closest('[data-hsel]'); if (!b) return;
+  e.stopPropagation();
+  const ck = 'ace:' + b.dataset.hsel, row = b.closest('.pk') || b.closest('tr');
+  const open = row.parentElement.querySelector(`[data-ck="${CSS.escape(ck)}"]`);
+  if (open) { (open.closest('tr.hrow') || open).remove(); b.textContent = 'L5/L10/L15'; return; }
+  const [gid, sel] = b.dataset.hsel.split('~');
+  getNight(nightKey(gid)).then(d => {
+    const g = (d.games || []).find(x => x.game_id === gid), q = g && g.picks.find(x => x.selection === sel);
+    if (!q || !q.player || !HSTAT[q.stat] || !(d.hist || {})[q.team + '|' + q.player]) { b.textContent = 'no recent games'; return; }
+    SLH[ck] = {key: q.team + '|' + q.player, xs: [{stat: q.stat, line: +q.line}], side: / Under /.test(' ' + sel + ' ') ? 'Under' : 'Over', H: d.hist, D: d.dvp || {}};
+    let slot;
+    if (row.tagName === 'TR') { const tr = document.createElement('tr'); tr.className = 'hrow'; tr.innerHTML = `<td></td><td colspan="${row.children.length - 1}"><div class="hslot"></div></td>`; row.after(tr); slot = tr.querySelector('.hslot'); }
+    else { slot = document.createElement('div'); slot.className = 'hslot'; row.appendChild(slot); }
+    slot.dataset.ck = ck; drawH(slot); b.textContent = 'hide chart';
+  }).catch(() => { b.textContent = 'no recent games'; });
+}, true);
+
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const r2 = v => Math.round(v * 100) / 100;
 const un = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(2) + 'u';
@@ -230,7 +342,7 @@ const money = v => { const d = Math.abs(v) < 100 ? 2 : 0; return (v < 0 ? '−' 
 const cash = v => '$' + Math.round(v).toLocaleString('en-US');
 
 let ALL = [], PEND = [], SLATES = [], META = {}, SCOPE = 'live', LG = 'all', MONTH = null, DAY = null, SHOW = 40, OPEN = new Set();
-try { const s = JSON.parse(localStorage.getItem('acek2') || '{}'); if (['all','live','backfill'].includes(s.s)) SCOPE = s.s; if (['all','nba','nfl'].includes(s.l)) LG = s.l; } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem('acek2') || '{}'); /* scope always opens on Live (Dec 1: a remembered Backfill view looked like the calendar had stopped updating) */ if (['all','nba','nfl'].includes(s.l)) LG = s.l; } catch (e) {}
 const saveS = () => { try { localStorage.setItem('acek2', JSON.stringify({s: SCOPE, l: LG})); } catch (e) {} };
 const BANK = () => (META.nba || META.nfl || {rules: {bank: 100}}).rules.bank;
 
@@ -292,7 +404,7 @@ function pickRow(p, open) {
     : p.result == null ? `<b>${p.stake.toFixed(2)}u</b><span>${am(p.price)}</span>`
     : `<b class="${ucls(p.units)}">${un(p.units)}</b><span>${p.result}${p.actual != null ? ' · ' + p.actual : ''}${p.would ? ' · would ' + (p.would.orig === 'win' ? 'W' : p.would.orig === 'loss' ? 'L' : 'P') : ''}</span>`;
   return `<div class="pk${p.pending ? ' pend' : ''}"><div class="pk-lg">${p.lg.toUpperCase()}<i>${dlab(p.slate)}</i></div>
-    <div><div class="pk-s">${esc(p.selection)}<button class="wbtn" data-w="${id}">WHY</button></div>
+    <div><div class="pk-s">${esc(p.selection)}<button class="wbtn" data-w="${id}">WHY</button>${htBtn(p)}</div>
     <div class="pk-m">${esc(p.matchup)} &middot; ${t} ET &middot; <span class="bk">${esc(p.book)}</span> ${am(p.price)}${p.pending ? ' at pricing' : ''} &middot; Ace ${pct(p.p)} vs mkt ${pct(p.mkt_p)}${p.actual != null ? ' &middot; ' + fin(p) : ''}</div></div>
     <div class="pk-r">${right}</div>
     <div class="why" id="${id}" ${open ? '' : 'hidden'}>${why(p)}</div></div>`;
@@ -429,7 +541,7 @@ function renderLog() {
         <td class="r n hm ${p.result === 'win' ? 'pos' : p.result === 'loss' ? 'neg' : 'flat'}" title="${p.actual != null ? 'Finished ' + p.actual + ' vs line ' + p.line : ''}">${p.actual ?? '—'}</td>
         <td class="r n hm ${p.clv == null ? 'flat' : ucls(p.clv)}">${p.clv == null ? '—' : (p.clv > 0 ? '+' : '') + p.clv.toFixed(1)}</td>
         <td class="r res ${p.result == null ? 'pend' : ucls(p.units)}">${p.result == null ? 'open' : p.result === 'win' || p.result === 'loss' ? un(p.units) : p.result}</td>
-        <td><button class="wbtn" data-l="${id}">WHY</button></td></tr>`
+        <td style="white-space:nowrap"><button class="wbtn" data-l="${id}">WHY</button>${htBtn(p)}</td></tr>`
         + (o ? `<tr class="wr"><td></td><td colspan="9"><div class="why" style="margin:0">${why(p)}</div></td></tr>` : '');
     }).join('') : '<tr><td colspan="10" class="empty">No picks here yet.</td></tr>') + '</tbody>';
   $('more').hidden = ps.length <= SHOW;
