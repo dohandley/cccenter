@@ -246,6 +246,7 @@ td.pk{font-weight:700;white-space:normal;min-width:180px}
 .sp-rc{margin-top:14px;padding-top:10px;border-top:1px solid var(--border)}.sp-s b{color:var(--green-text)}.sp-s b.u.neg{color:var(--red-text)}.sp-s b.u:not(.pos):not(.neg){color:var(--text-2)}.sp-s span{font-weight:500;color:var(--text-4);text-transform:none;letter-spacing:0;font-family:Manrope,sans-serif;font-size:11px}
 .sp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:6px}.sp-r .fin{color:var(--text-2);font-size:11px}
 .sp-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;text-align:left;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-family:inherit;color:var(--text);cursor:pointer;width:100%}
+.sp-r.weak{opacity:.62}.sp-r .amb{color:var(--amber-text,#946200)}
 .sp-r:hover{border-color:var(--text-3)}.sp-r:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .sp-r b{font-size:12.5px;font-weight:800;min-width:0}
 .sp-r .pr{font-family:'JetBrains Mono',monospace;font-size:11.5px;font-weight:700;text-align:right;white-space:nowrap}
@@ -514,6 +515,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><span class="pill p-cold">Role?</span> on an NFL over: the sim projects more than 1.33&times; the line, which often means it gives the player a bigger role than the books do. It is still a pick; check his workload first.</li>
       <li><span class="pill p-cold">Wind</span> on an NFL over (the total, or a passing / receiving prop): the forecast at kickoff has sustained wind of 15+ mph or gusts of 30+. The sim plays every game in calm, dry weather, and wind cuts passing and scoring far more than rain does, so these overs run high. Still a bet; no star, and kept out of parlays and Ace. The game card shows the forecast.
       <li><span class="pill p-hot">★ Hot</span> on a bet: that bet type (market, stat and side, e.g. "3-pointers unders") has 15+ graded bets and is +9% ROI or better this season, after adjusting for sample size: the record is judged as if 40 breakeven picks were added, so 49–22 counts for more than 9–6.</li>
+      <li><span class="pill p-hot">Big gap</span> on an NBA bet or lean: the sim's win chance is 30+ points above the market's no-vig chance. Through early December these went about 255&ndash;182 (+10% ROI at 1u), positive every week, while smaller edges lost. A stat group inside them that is &minus;5% or worse over 15+ graded is marked <b>weak group</b> and listed last. When the sim projects 26 minutes or fewer on a 45+ pt gap, the card warns that the books may expect a bigger role. Not used for the NFL, where the biggest gaps have lost.</li>
       <li><span class="pill p-cold">❄ Cold</span>: 15+ graded and &minus;9% or worse, adjusted the same way. Every ungraded bet also shows its bet type's record, tagged or not.</li>
       <li><b>Watch list</b> leans: a lean category (the reason it wasn't bet) that is up units over 30+ graded picks. <span class="pill p-hot">★ Top group</span> marks a stat group inside it with 15+ graded and +9% ROI, adjusted the same way.</li>
       <li><b>Shop</b> under a bet or lean: another of the books in the feed has a better price at the same line, or a better number (a lower line for an over, a higher one for an under). The edge and the graded result still use the listed price, which comes from the book with the lowest vig at the line most books post.</li>
@@ -548,7 +550,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     <h3>Using the page</h3>
     <ul>
       <li><b>NBA / NFL</b> switches leagues. The buttons show each league's season record.</li>
-      <li><b>Slate</b> shows one night (or NFL week) of game cards. Pick a date from the row above the cards. The <b>★ picks</b> box (a sidebar on wide screens) gathers that slate's <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans in one list; tap one to jump to its game. On a graded slate it also shows how they did.</li>
+      <li><b>Slate</b> shows one night (or NFL week) of game cards. Pick a date from the row above the cards. The <b>best picks</b> box (a sidebar on wide screens) gathers that slate's Ace picks, NBA <span class="pill p-hot">Big gap</span> picks, <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans in one list; tap one to jump to its game. On a graded slate it also shows how they did.</li>
       <li><b>Parlays</b> shows the paper parlay tickets (learning only). A ticket the pre-game check finds broken (a leg ruled out, a line moved a point or more against it, or the ticket no longer +EV) is pulled before the games: no win or loss, and no replacement.</li>
       <li><b>Report</b> is the model's report card: how its win chances compare with the market's and with what actually happened (calibration), how much of its disagreement with the market has paid off (trust weight), closing-line value, the sim's game scores, margins and totals against the finals (next to the market's lines), spread and moneyline leans by how far the sim disagreed with the market, how close the player projections were to the box scores, and the week-by-week trend. It updates after every grading.</li>
       <li><b>Ledger</b> lists every pick. Filter by bets or leans, by market, and by lean reason; the record for whatever you've filtered shows above the table. Tap any row to jump to its game card.</li>
@@ -582,7 +584,7 @@ const INS = [
    <p>Every pick is posted <b>before</b> the game and graded the next morning, wins and losses alike. Nothing gets deleted.</p>`,
   `<div class="in-k">Start here</div><h2>Look at "Best picks on this night" first</h2>
    <p>It's the short list: at the top on a phone, on the right on a wide screen.</p>
-   <ul class="in-l"><li><b>&spades; Ace</b> picks come first: the strictest filter, sized by how big the edge is.</li><li><b>&starf;</b> picks are the kinds of plays with a winning record so far.</li></ul>
+   <ul class="in-l"><li><b>&spades; Ace</b> picks come first: the strictest filter, sized by how big the edge is.</li><li><b>&#9670; Big gaps</b> (NBA) are where the model disagrees with the books the most. These have the best record so far.</li><li><b>&starf;</b> picks are other kinds of plays with a winning record so far.</li></ul>
    <p>Every other pick is inside each game card below it.</p>`,
   `<div class="in-k">Reading a pick</div><h2>What each part means</h2>
    <div class="in-mock"><div class="t"><span>Cam Spencer Under 7.5 ast</span><span>+105</span></div>
@@ -682,9 +684,11 @@ function formAt(lg, asOf) {
 }
 function buildForm(lg, asOf) {
   const rows = (LEDGER[lg] || {}).rows || [], f = {bet: {}, cat: {}, grp: {}};
+  const gapOn = lg === 'nba';
   for (const r of rows) {
     if (!r.result || (asOf && r.night >= asOf)) continue;
     if (r.role) { f.role = f.role || {}; tallyAdd(f.role, 'all', r); }   // NFL ROLE? overs, bets and leans (Nov 16)
+    if (gapOn && gapOf(r) != null && gapOf(r) >= BIG_GAP) { f.gap = f.gap || {}; tallyAdd(f.gap, 'all', r); tallyAdd(f.gap, gapKey(r), r); }   // Big gaps (Dec 6), bets and leans
     if (r.kind === 'bet') tallyAdd(f.bet, betKey(r), r);
     else { const c = catOf(r); if (!c) continue; tallyAdd(f.cat, c, r); tallyAdd(f.grp, c + '|' + parts(r).base, r); }
   }
@@ -700,6 +704,17 @@ function buildForm(lg, asOf) {
 const fstat = t => { const n = t.w + t.l; if (!n) return ''; const r = Math.round(t.u / n * 1000) / 10;
   return `${Math.round(t.w / n * 100)}% hit &middot; <span class="u ${ucls(r)}">${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r)}% ROI</span>`; };
 const frec = t => `${t.w}–${t.l}${t.p ? '–' + t.p : ''}, <span class="u ${ucls(t.u)}">${un(Math.round(t.u * 100) / 100)}</span>`;
+/* Big gaps (Dec 6, Dylan asked where to look first): NBA props where the sim's chance beats the market's no-vig by 30+ pts.
+   Through Dec 4 they were 255-182, +46.2u (+10.3%), up every week of the season, while the staked 7-20 pt band lost
+   (-98u). Bets and leans both count (most are "over 20-pt cap" leans), 1u each. NBA only: NFL 30+ gaps lost (72-88,
+   -23u, mostly ROLE? overs). A stat group inside them with 15+ graded and -5% ROI or worse is marked weak. */
+const BIG_GAP = 0.30;
+const gapOf = r => { const m = r.book_p ?? r.mkt_p; return r.market === 'prop' && r.model_p != null && m != null ? r.model_p - m : null; };   // Ace rows carry mkt_p
+const isGap = r => LG === 'nba' && gapOf(r) != null && gapOf(r) >= BIG_GAP;
+const gapKey = r => { const {side, base} = parts(r); return `${base}|${side}`; };
+const gapLabel = r => { const {side, base} = parts(r); return `${base} ${side.toLowerCase()}s`; };
+const gapWeak = t => !!t && t.w + t.l >= 15 && t.u / (t.w + t.l) <= -0.05;
+const GAPPILL = '<span class="pill p-hot" title="The sim\'s chance beats the market\'s by 30+ pts. In the NBA these have won all season while smaller edges lost.">Big gap</span>';
 const HOT = '<span class="pill p-hot">★ Hot</span>', COLD = '<span class="pill p-cold">❄ Cold</span>', TOP = '<span class="pill p-hot">★ Top group</span>';
 /* Nov 18 (Dylan): the group record shows on graded picks too, as it stood before that night (formAt), with hit rate
    and ROI like the best-picks panel, on the slate and the ledger */
@@ -729,9 +744,10 @@ function legend() {
   const cold = Object.entries(f.bet).filter(([, t]) => t.tag === 'cold').map(([k]) => { const [m, b, sd] = k.split('|'); return sd ? `${b} ${sd.toLowerCase()}s` : b; });
   const tops = lab(f.grp, t => t.top).map(k => { const [c, b] = k.split('|'); return `${CATS.find(x => x[0] === c)[1].toLowerCase()} · ${b}`; });
   const cats = lab(f.cat, t => t.watch).map(c => CATS.find(x => x[0] === c)[1]);
-  return `<details class="legd"${matchMedia('(max-width:768px)').matches ? '' : ' open'}><summary>What the ★ / ❄ / watch-list tags mean</summary><div class="notes legend">${HOT} bet type with 15+ graded and +9% ROI or better, adjusted for sample size${hot.length ? ': ' + esc(hot.join(', ')) : ' (none yet)'}.<br>
+  return `<details class="legd"${matchMedia('(max-width:768px)').matches ? '' : ' open'}><summary>What the ★ / ❄ / big-gap / watch-list tags mean</summary><div class="notes legend">${HOT} bet type with 15+ graded and +9% ROI or better, adjusted for sample size${hot.length ? ': ' + esc(hot.join(', ')) : ' (none yet)'}.<br>
     ${COLD} 15+ graded and −9% or worse${cold.length ? ': ' + esc(cold.join(', ')) : ' (none yet)'}. Unmarked bets have fewer picks or are about breakeven.<br>
     <span class="pill p-cat">Watch list</span> lean categories up units over 30+ graded${cats.length ? ': ' + esc(cats.join(', ')) : ' (none yet)'}. ${TOP} a stat group inside one with 15+ graded and +9% ROI (adjusted)${tops.length ? ': ' + esc(tops.join(', ')) : ''}.<br>
+    ${LG === 'nba' ? `${GAPPILL} the sim's chance beats the market's by 30+ pts${f.gap && f.gap.all ? ': ' + frec(f.gap.all) + ' &middot; ' + fstat(f.gap.all) + ' this season, bets and leans at 1u' : ''}. Smaller edges (7&ndash;20 pts, most staked bets) have lost; the biggest gaps are where the model has won.<br>` : ''}
     <span class="dim">Season to date, recalculated after every grading. Tags show on picks that haven't been graded yet.</span></div></details>`;
 }
 
@@ -841,9 +857,9 @@ function pickCard(g, p) {
     : (g.final ? '' : `<div class="res"><span class="pill p-open">pending</span><span class="dim">Graded the morning after the game</span></div>`);
   const st_ = !p.result && starOf(p);
   const tail = p.result ? `<span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>`
-    : ruledOut(g, p) ? OUTPILL : (st_ ? '<span class="pill p-hot">★</span> ' : '') + (p.hold ? '<span class="pill p-open">Hold</span> ' : '') + (p.role ? '<span class="pill p-cold">Role?</span> ' : '') + (p.wind ? '<span class="pill p-cold">Wind</span> ' : '') + '<span class="pill p-open">pending</span>';
+    : ruledOut(g, p) ? OUTPILL : (st_ ? '<span class="pill p-hot">★</span> ' : '') + (p.hold ? '<span class="pill p-open">Hold</span> ' : '') + (p.role ? '<span class="pill p-cold">Role?</span> ' : '') + (p.wind ? '<span class="pill p-cold">Wind</span> ' : '') + (movedAgainst(p) ? '<span class="pill p-cold">Worse number</span> ' : '') + '<span class="pill p-open">pending</span>';
   const cmp = `<div class="pk-c" role="button" tabindex="0" aria-expanded="false"><span class="pk-cs"><b>${esc(p.selection)}</b><span class="sub">${odds(p.price)} ${esc(p.book)} &middot; model ${pct(p.model_p)} vs mkt ${pct(p.book_p)}${p.result && p.actual != null && p.market === 'prop' ? ` &middot; finished ${fv(p)}` : ''}</span></span><span class="pk-ct">${tail}<span class="chev" aria-hidden="true">&#9662;</span></span></div>`;
-  return `<div class="pick">${cmp}<div class="pk-h"><span class="pk-s">${selH(p)}${ruledOut(g, p) ? ' ' + OUTPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}</span><span class="pk-p">${odds(p.price)} &middot; <b>${esc(p.book)}</b></span></div>
+  return `<div class="pick">${cmp}<div class="pk-h"><span class="pk-s">${selH(p)}${ruledOut(g, p) ? ' ' + OUTPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${movedAgainst(p) ? ' ' + MOVEDPILL : ''}${isGap(p) ? ' ' + GAPPILL : ''}</span><span class="pk-p">${odds(p.price)} &middot; <b>${esc(p.book)}</b></span></div>
     ${p.why ? `<div class="why">${esc(p.why)}</div>` : ''}
     <div class="meters">${meter('Model', p.model_p, p.breakeven)}${meter('Stress test', p.stress_p, p.breakeven)}${meter('Market, no-vig', p.book_p, null, true)}</div>${betForm(p)}${ruledOut(g, p) ? '' : shopLine(p) + nowLine(p)}${htBtn(g, p) ? `<div class="ht-w">${htBtn(g, p)}</div>` : ''}${res}${p.player && p.market === 'prop' ? `<a class="pl-more" href="${plHref(p.player)}">Every pick on ${esc(p.player)} &rarr;</a>` : ''}</div>`;
 }
@@ -851,6 +867,14 @@ function pickCard(g, p) {
    the edge and the graded result use the listed price. */
 /* Is it still playable? (Nov 16) The pre-game re-check's market for an open bet: the price at that check, and whether
    the line or price has moved against the pick since pricing. p.now = {at, m: "<line> o<price>/u<price> <book>", v, n}. */
+/* the pre-game check found the line moved against an open pick (Dec 6): the posted number is gone, so flag it on the card */
+function movedAgainst(p) {
+  if (p.result || !p.now || !p.now.m) return false;
+  const mm = /^(\S+) o/.exec(p.now.m); if (!mm) return false;
+  const over = /(^| )Over /.test(p.selection), l1 = +mm[1], l0 = +p.line;
+  return l1 !== l0 && (over ? l1 > l0 : l1 < l0);
+}
+const MOVEDPILL = '<span class="pill p-cold" title="By the pre-game check the line had moved against this pick, so the posted number may be gone. Graded at the posted price.">Worse number now</span>';
 function nowLine(p, small) {
   if (p.result || !p.now || !p.now.m) return '';
   const mm = /^(\S+) o([+-]?\d+)\/u([+-]?\d+) (.+)$/.exec(p.now.m); if (!mm) return '';
@@ -873,11 +897,11 @@ function shopLine(p, small) {
 }
 function leanTable(ls, g) {
   if (!ls.length) return '';
-  const row = p => { const out = ruledOut(g, p), lf = out ? null : leanForm(p); return `<tr><td class="w"><span class="ln-s">${lf && lf.top ? '<b>' + selH(p) + '</b>' : selH(p)}</span>${out ? ' ' + OUTPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${p.actual != null && p.market === 'prop' ? `<span class="sub">finished ${fv(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}<span class="sub">${esc(p.reason || '')}</span><span class="sub mo">model ${pct(p.model_p)} &middot; mkt ${pct(p.book_p)}</span>${lf ? lf.html : ''}${out ? '' : shopLine(p, true)}${htBtn(g, p) ? `<span class="sub">${htBtn(g, p)}</span>` : ''}</td>
+  const row = p => { const out = ruledOut(g, p), lf = out ? null : leanForm(p); return `<tr><td class="w"><span class="ln-s">${lf && lf.top || !out && isGap(p) ? '<b>' + selH(p) + '</b>' : selH(p)}</span>${out ? ' ' + OUTPILL : ''}${!out && isGap(p) ? ' ' + GAPPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${p.actual != null && p.market === 'prop' ? `<span class="sub">finished ${fv(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}<span class="sub">${esc(p.reason || '')}</span><span class="sub mo">model ${pct(p.model_p)} &middot; mkt ${pct(p.book_p)}</span>${lf ? lf.html : ''}${out ? '' : shopLine(p, true)}${htBtn(g, p) ? `<span class="sub">${htBtn(g, p)}</span>` : ''}</td>
     <td class="r">${odds(p.price)}<span class="sub bk">${esc(p.book)}</span></td><td class="r hm">${pct(p.model_p)}<span class="sub">mkt ${pct(p.book_p)}</span></td>
     <td class="r">${p.result ? `<span class="pill p-${esc(p.result)}">${esc(p.result)}</span><span class="sub u ${ucls(p.units)}">${un(p.units)}</span>` : out ? '<span class="pill p-void">void</span>' : '<span class="pill p-open">pending</span>'}</td></tr>`; };
   /* Nov 9 (Dylan): leans collapse by default; ★ Top group leans stay out in the open */
-  const isTop = p => { if (ruledOut(g, p)) return false; const lf = leanForm(p); return !!(lf && lf.top); };
+  const isTop = p => { if (ruledOut(g, p)) return false; const lf = leanForm(p); return !!(lf && lf.top) || isGap(p) && !p.role && !p.hold; };   // Big gaps stay open too (Dec 6)
   const top = ls.filter(isTop), rest = ls.filter(p => !isTop(p));
   const head = '<thead><tr><th>Lean</th><th class="r">Price</th><th class="r hm">Model</th><th class="r">Result</th></tr></thead>';
   const done = ls.filter(p => p.result), t = {w: 0, l: 0, p: 0, u: 0};
@@ -1112,6 +1136,21 @@ function acePicks(gs) {
   const ids = new Set(gs.map(g => g.game_id));
   return a.picks.filter(x => x.flag === 'live' && ids.has(x.game_id)).sort((x, y) => new Date(x.start) - new Date(y.start));
 }
+/* Ace's own record for a pick's stat and side, before its slate (Dec 6: the card used to show the staked bets' group
+   record, e.g. PRA unders -8.89u, a group Ace never picks from). Units at Ace's stakes. */
+function aceForm(x) {
+  const a = ACEJ[LG]; if (!a || !a.picks) return '';
+  const k = gapKey(x), t = {w: 0, l: 0, p: 0, u: 0};
+  for (const y of a.picks) {
+    if (y.flag !== 'live' || y.slate >= x.slate || !['win', 'loss', 'push', 'void'].includes(y.result) || gapKey(y) !== k) continue;
+    if (y.result === 'win') t.w++; else if (y.result === 'loss') t.l++; else t.p++; t.u += y.units || 0;
+  }
+  const f = FORM[LG], g = f && f.gap && f.gap[k], n = t.w + t.l;
+  const ace = n ? `Ace's ${esc(gapLabel(x))} before this ${LG === 'nfl' ? 'week' : 'night'} ${rec(t)}, <span class="u ${ucls(t.u)}">${un(Math.round(t.u * 100) / 100)}</span> &middot; ${Math.round(t.w / n * 100)}% hit`
+    : `Ace's first graded ${esc(gapLabel(x))}`;
+  const big = isGap(x) && g ? `<span class="sub">${GAPPILL} ${esc(gapLabel(x))} ${fboth(g)}${gapWeak(g) ? ' &middot; <span class="neg">weak group</span>' : ''}</span>` : '';
+  return `<span class="sub">${ace}</span>${big}`;
+}
 function aceRow(x, gs) {
   const tm = t => new Date(t).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'});
   const st = x.result === 'pulled' ? `<span class="pill p-void">pulled</span> <span class="dim">${esc(x.pull_reason || '')}</span>`
@@ -1120,11 +1159,18 @@ function aceRow(x, gs) {
     : `<b>${x.stake}u</b> <span class="dim">stake</span>`;
   return `<button type="button" class="sp-r" data-g="${esc(x.game_id)}"><b>${esc(x.selection)}</b><span class="pr">${odds(x.price)}</span>
     <span class="sub">${esc(x.matchup)} &middot; <span class="bk">${esc(x.book)}</span> &middot; ${st}</span>
-    <span class="sub">Ace ${pct(x.p)} vs market ${pct(x.mkt_p)}${x.result || x.pending ? ` &middot; ${x.stake}u` : ''}</span>${betForm(x, true)}${(() => {
+    <span class="sub">Ace ${pct(x.p)} vs market ${pct(x.mkt_p)}${x.result || x.pending ? ` &middot; ${x.stake}u` : ''}</span>${aceForm(x)}${minNote(x)}${(() => {
       // the same L5/L10/L15 chart as the game card's pick (Nov 16), when the night file has his games
       const g = (gs || []).find(z => z.game_id === x.game_id), q = g && g.picks.find(z => z.selection === x.selection);
       const b = g && q ? htBtn(g, q, true) : ''; return b ? `<span class="sub">${b}</span>` : '';
     })()}</button>`;
+}
+/* a big gap that rests on a short minutes projection: the books' line implies a bigger role (Barlow Dec 4: sim 15 min,
+   97% vs 50%). 45+ pt gaps have won so far but the sim averaged 15 projected minutes on them vs 25 played. */
+function minNote(p) {
+  const gp = gapOf(p); if (LG !== 'nba' || gp == null || gp < 0.45 || !p.pmin && !(p.proj || '').length) return '';
+  const m = p.pmin || +((/in (\d+) minutes/.exec(p.why || p.proj || '') || [])[1] || 0); if (!m || m > 26) return '';
+  return `<span class="sub amb">Sim has him at ${m} min; a gap this big usually means the books expect more. Check his role first.</span>`;
 }
 function spots(gs, unit) {
   const rows = {bet: [], lean: []};
@@ -1135,22 +1181,37 @@ function spots(gs, unit) {
     <span class="sub">${esc(g.away)} @ ${esc(g.home)} &middot; <span class="bk">${esc(p.book)}</span>${p.result ? ` &middot; <span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>` : ''}</span>
     ${p.actual != null ? `<span class="sub fin">${finishLine(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}
     ${inGroup === true ? '' : `<span class="sub">${esc(st.label)} ${frec(st.t)}${fstat(st.t) ? ' &middot; ' + fstat(st.t) : ''}</span>`}${shopLine(p, true)}${nowLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
-  const all = rows.bet.concat(rows.lean), done = all.filter(x => x.p.result);
   const ace = acePicks(gs), ar = ACEJ[LG] && ACEJ[LG].record && ACEJ[LG].record.live;
-  const aceSec = ace.length || ar ? `<div class="sp-s"><b>&spades;</b> Ace <span>${ar ? `live ${rec(ar)}, <b class="u ${ucls(ar.units)}">${un(ar.units)}</b> &middot; ` : ''}sized by edge, paper bankroll &middot; <a href="ace.html">all of Ace</a></span></div>
+  // Big gaps (NBA): Ace's own picks aren't repeated; weak stat groups go last; biggest gap first
+  const aceIds = new Set(ace.filter(x => x.result !== 'pulled').map(x => x.game_id + '|' + x.selection)), fg = (FORM[LG] || {}).gap || {};
+  const big = LG !== 'nba' ? [] : gs.flatMap(g => g.picks.filter(p => isGap(p) && !ruledOut(g, p) && !p.role && !p.hold && !p.wind && !aceIds.has(g.game_id + '|' + p.selection)).map(p => ({g, p, t: fg[gapKey(p)]})))
+    .sort((a, b) => gapWeak(a.t) - gapWeak(b.t) || gapOf(b.p) - gapOf(a.p));
+  const bigRow = ({g, p, t}) => `<button type="button" class="sp-r${gapWeak(t) ? ' weak' : ''}" data-g="${esc(g.game_id)}"><b>${esc(p.selection)}</b><span class="pr">${odds(p.price)}</span>
+    <span class="sub">${esc(g.away)} @ ${esc(g.home)} &middot; <span class="bk">${esc(p.book)}</span> &middot; ${p.kind === 'bet' ? 'bet' : 'lean'}${p.result ? ` &middot; <span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>` : ''}</span>
+    ${p.actual != null ? `<span class="sub fin">${finishLine(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}
+    <span class="sub">Sim ${pct(p.model_p)} vs market ${pct(p.book_p)} &middot; <b class="pos">+${Math.round(gapOf(p) * 100)} pts</b></span>
+    <span class="sub">${esc(gapLabel(p))} ${t ? fboth(t) : '&middot; first graded pick pending'}${gapWeak(t) ? ' &middot; <span class="neg">weak group</span>' : ''}</span>${minNote(p)}${shopLine(p, true)}${nowLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
+  const bd = big.filter(x => ['win', 'loss', 'push', 'void'].includes(x.p.result));
+  const bigRc = bd.length ? (() => { const t = {w: 0, l: 0, p: 0}; let u = 0; for (const {p} of bd) { if (p.result === 'win') t.w++; else if (p.result === 'loss') t.l++; else t.p++; u += p.units || 0; }
+    return `<div class="sp-n">Big gaps ${unit === 'Week' ? 'this week' : 'on this night'} went <b>${rec(t)}</b>, <b class="u ${ucls(u)}">${un(Math.round(u * 100) / 100)}</b> (1u each).</div>`; })() : '';
+  const gAll = fg.all;
+  const bigSec = LG !== 'nba' ? '' : `<div class="sp-s"><b>◆</b> Big gaps <span>${gAll ? `before this night ${frec(gAll)} &middot; ${fstat(gAll)} &middot; ` : ''}sim beats the market by 30+ pts, 1 unit each</span></div>
+    ${big.length ? `<div class="sp-l">${big.map(bigRow).join('')}</div>` : `<div class="sp-n">None ${unit === 'Week' ? 'this week' : 'on this night'}${ace.length ? ' besides Ace\'s' : ''}.</div>`}${bigRc}`;
+  const all = rows.lean, done = all.filter(x => x.p.result);
+  const aceSec = ace.length || ar ? `<div class="sp-s"><b>&spades;</b> Ace <span>${ar ? `${LG.toUpperCase()} live ${rec(ar)}, <b class="u ${ucls(ar.units)}">${un(ar.units)}</b> &middot; ` : ''}sized by edge, paper bankroll &middot; <a href="ace.html">all of Ace</a></span></div>
     ${ace.length ? `<div class="sp-l">${ace.map(x => aceRow(x, gs)).join('')}</div>` : `<div class="sp-n">No Ace picks ${unit === 'Week' ? 'this week' : 'on this night'}: nothing cleared its bar.</div>`}` : '';
   let recap = '';
-  if (done.length) { const t = {w: 0, l: 0, p: 0, u: 0}; for (const {p} of done) { if (p.result === 'win') t.w++; else if (p.result === 'loss') t.l++; else t.p++; t.u += p.units || 0; }
+  const doneAll = rows.bet.concat(rows.lean).filter(x => x.p.result);
+  if (doneAll.length) { const t = {w: 0, l: 0, p: 0, u: 0}; for (const {p} of doneAll) { if (p.result === 'win') t.w++; else if (p.result === 'loss') t.l++; else t.p++; t.u += p.units || 0; }
     recap = `<div class="sp-n sp-rc">&starf; picks ${unit === 'Week' ? 'this week' : 'on this night'} went <b>${rec(t)}</b>, <b class="u ${ucls(t.u)}">${un(Math.round(t.u * 100) / 100)}</b>${rows.lean.some(x => x.p.result) ? ' (leans at 1u)' : ''}.</div>`; }
   // Each section's recap sits with its own picks (Nov 19, Dylan: the ★ recap read as Ace's): Ace's under Ace, ★ above the ★ sections.
   const ad = ace.filter(x => ['win', 'loss', 'push', 'void'].includes(x.result));
   const aceRc = ad.length ? (() => { const t = {w: 0, l: 0, p: 0}; let u = 0; for (const x of ad) { if (x.result === 'win') t.w++; else if (x.result === 'loss') t.l++; else t.p++; u += x.units || 0; }
     return `<div class="sp-n">Ace ${unit === 'Week' ? 'this week' : 'on this night'} went <b>${rec(t)}</b>, <b class="u ${ucls(u)}">${un(Math.round(u * 100) / 100)}</b> (sized by edge).</div>`; })() : '';
   return `<aside class="spots" aria-label="Starred picks"><div class="spots-in">
-    <div class="sp-t">${graded ? 'Best picks on this ' + unit.toLowerCase() : unit === 'Week' ? "This week's best picks" : "Tonight's best picks"}<span>${all.length + ace.length}</span></div>
-    <div class="sp-n">The picks with a winning tracked record: Ace first, then the ★ tags. The full list is in each game below.</div>${aceSec}${aceRc}${recap}
-    <div class="sp-s"><b>★</b> Hot bets <span>1 unit each</span></div>
-    ${rows.bet.length ? `<div class="sp-l">${rows.bet.map(row).join('')}</div>` : '<div class="sp-n">None yet. A bet type needs 15+ graded and +9% ROI or better, adjusted for sample size.</div>'}
+    <div class="sp-t">${graded ? 'Best picks on this ' + unit.toLowerCase() : unit === 'Week' ? "This week's best picks" : "Tonight's best picks"}<span>${all.length + ace.length + big.length + rows.bet.length}</span></div>
+    <div class="sp-n">Where to look first: the picks with a winning tracked record. Ace, then ${LG === 'nba' ? 'big gaps, then ' : ''}the ★ tags. None of them is a lock: the best of these hit about 6 times in 10. The full list is in each game below.</div>${aceSec}${aceRc}${bigSec}
+    ${rows.bet.length ? `<div class="sp-s"><b>★</b> Hot bets <span>1 unit each</span></div><div class="sp-l">${rows.bet.map(row).join('')}</div>` : ''}${recap}
     <div class="sp-s"><b>★</b> Top group leans <span>tracked, not staked</span></div>
     ${rows.lean.length ? leanGroups(rows.lean, row) : '<div class="sp-n">None on this slate.</div>'}
     <div class="sp-n">${graded ? 'Tagged with the records as they stood before this night, the same tags the picks had when they were priced. ' : ''}Tap a group to see its picks, and a pick to jump to its game. Several unders on one team tend to win or lose together.</div>
@@ -2100,6 +2161,19 @@ async function renderReport() {
   const pr = pj.map(p => `<tr><td>${esc(p.stat)}</td><td class="r hm">${p.n}</td><td class="r">${p.avg_actual.toFixed(1)}</td><td class="r">${p.mae.toFixed(1)}</td>
       <td class="r"><b class="${fl.includes(p) ? 'neg' : ''}">${Math.abs(p.bias) < .05 ? '0.0' : (p.bias > 0 ? '+' : '') + p.bias.toFixed(1)}</b></td></tr>`).join('');
   const tw = (head, body) => `<div class="tw"><table><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  /* Dec 6: props by how far the sim's chance was above the market's (bets and leans at their units, leans 1u), season and
+     the last 21 days. Shows where the model has paid: in the NBA the 7-20 pt band (most staked bets) lost and 30+ won. */
+  if (!LEDGER[LG]) { try { LEDGER[LG] = await getJSON(`sim/${LG}/ledger.json`); } catch (e) {} }
+  const EB = [[.07, .10, '7–10 pts'], [.10, .16, '10–16 pts'], [.16, .20, '16–20 pts'], [.20, .30, '20–30 pts'], [.30, 2, '30+ pts']];
+  const lrows = ((LEDGER[LG] || {}).rows || []).filter(r => r.result && r.market === 'prop' && r.model_p != null && r.book_p != null);
+  const lastN = lrows.reduce((m, r) => r.night > m ? r.night : m, ''), cut = lastN ? new Date(new Date(lastN + 'T12:00:00Z') - 20 * 864e5).toISOString().slice(0, 10) : '';
+  const tal = xs => { const t = {w: 0, l: 0, p: 0, u: 0, b: 0}; for (const r of xs) { if (r.result === 'win') t.w++; else if (r.result === 'loss') t.l++; else t.p++; t.u += r.units || 0; if (r.kind === 'bet') t.b++; } return t; };
+  const roi = t => t.w + t.l ? Math.round(t.u / (t.w + t.l) * 1000) / 10 : null, rs = v => v == null ? '—' : `<span class="u ${ucls(v)}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v)}%</span>`;
+  const eb = lrows.length ? EB.map(([lo, hi, lab]) => { const xs = lrows.filter(r => r.model_p - r.book_p >= lo && r.model_p - r.book_p < hi), t = tal(xs), t2 = tal(xs.filter(r => r.night >= cut));
+    return `<tr><td>${lab}</td><td class="r">${t.w + t.l + t.p}<span class="sub">${t.b} bets</span></td><td class="r">${t.w}–${t.l}${t.p ? '–' + t.p : ''}</td><td class="r u ${ucls(t.u)}">${un(Math.round(t.u * 100) / 100)}</td><td class="r">${rs(roi(t))}</td><td class="r hm">${t2.w + t2.l ? `${t2.w}–${t2.l} · ` : ''}${rs(roi(t2))}</td></tr>`; }).join('') : '';
+  const ebPan = eb ? `<div class="pan"><div class="pan-h"><span class="pan-t">Props by edge size</span><span class="cnote">sim's chance minus the market's · bets and leans</span></div>
+      ${tw('<th>Sim minus market</th><th class="r">Picks</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th><th class="r hm">Last 3 weeks</th>', eb)}
+      <div class="cnote">Every graded prop, bets at their stake and leans at 1u. Bets are the 7&ndash;20 pt band; bigger gaps are logged as leans. If the bigger gaps keep winning while the smaller edges lose, the model's value is in its biggest disagreements, not in the band it bets.</div></div>` : '';
   const G = d.games, f1 = v => v == null ? '—' : v.toFixed(1), sg1 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
   const gamesPan = G ? `<div class="pan"><div class="pan-h"><span class="pan-t">Game scores vs finals</span><span class="cnote">${G.n} games · average miss, lower is better</span></div>
       ${tw('<th></th><th class="r">Sim</th><th class="r">Market</th><th class="r">Sim closer</th>',
@@ -2125,6 +2199,7 @@ async function renderReport() {
       <div class="cnote">Each row is a range of the model's win chance, with picks grouped by it. A well-calibrated model has the green dot on top of the model dot. When green sits nearer the market dot, the market was right and the model was overconfident. Faded rows have fewer than 10 picks.</div></div>
     <div class="pan"><div class="pan-h"><span class="pan-t">Week by week</span><span class="cnote">is it getting better?</span></div>
       ${tw('<th>Week</th><th class="r">Picks</th><th class="r">Won</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Units</th><th class="r hm">CLV</th>', wk)}</div>
+    ${ebPan}
     ${gr ? `<div class="pan"><div class="pan-h"><span class="pan-t">By bet type</span><span class="cnote">10+ graded, best to worst</span></div>
       ${tw('<th>Group</th><th class="r">Record</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Won</th><th class="r">Units</th><th class="r hm">Trust</th>', gr)}</div>` : ''}
     ${gamesPan}${sidesPan}
