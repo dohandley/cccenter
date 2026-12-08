@@ -492,19 +492,25 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     </ul>
 
     <h3>Bets</h3>
-    <p>Bets are 1 unit each and are only <b>totals and player props</b>. To qualify, a pick has to:</p>
+    <p><b>NBA (since Dec 8, 2026):</b> bets are <b>player props only</b>, at <b>half a unit</b> each. To qualify, a prop has to:</p>
     <ul>
-      <li>beat the market's no-vig probability by at least 6 points on a total or 7 on a prop,</li>
-      <li>clear breakeven at the posted price, and</li>
+      <li>beat the market's no-vig probability by at least <b>30 points</b> (the <span class="pill p-hot">Big gap</span> picks),</li>
+      <li>clear breakeven at the posted price by a wide margin, and</li>
       <li>still clear breakeven in the <b>stress test</b>, which reruns the game with every team and player edge cut in half.</li>
     </ul>
+    <p>One prop per player and at most five per game; points + assists unders are never staked. Some nights have no bet. Why: through Dec 6 the smaller edges (7&ndash;20 points, the old bets) lost in every week after mid-November, while the 30+ point gaps won before and after it. The change is reviewed again on Dec 28.</p>
+    <p><b>NFL:</b> staking is <b>paused since Dec 8, 2026</b>. Every pick is still priced and posted as a lean (reason "staking paused") and graded at 1 unit, so the record keeps building. Before that, NFL bets were totals and props that beat the market by 6 points on a total or 7 on a prop (up to 20), cleared breakeven and passed the stress test.</p>
+    <p><b>Before Dec 8</b> both leagues used that 7-to-20-point rule at 1 unit a bet, with totals included; those bets keep their results.</p>
     <p>Each bet shows three meters. <b>Model</b> and <b>Stress test</b> are the sim's win chance for the pick, and the dark tick is breakeven at the price. <b>Market, no-vig</b> is the book's own view with its margin removed. The book and price shown are the best number available when the game was priced.</p>
 
     <h3>Leans</h3>
     <p>Leans are edges that didn't qualify as bets. They are graded as if 1 unit had been bet, so you can see whether they would have paid. The reason is listed with each one:</p>
     <ul>
       <li><b>Side market:</b> spreads and moneylines. In backtesting the model didn't beat the closing spread, so sides are never staked.</li>
-      <li><b>Over 20-pt cap:</b> a gap that large is treated as more likely a model error than a real edge.</li>
+      <li><b>Under 30-pt gap</b> (NBA, since Dec 8): a 7&ndash;30 point edge, which is no longer bet. <b>Market not staked</b>: an NBA total that would have qualified.</li>
+      <li><b>Stat group not staked</b> (NBA): a points + assists under with a 30+ point gap; that group lost inside the big gaps.</li>
+      <li><b>Staking paused</b> (NFL, since Dec 8): would have been a bet under the old rule.</li>
+      <li><b>Over 20-pt cap</b> (before Dec 8, and still for the NFL): a gap that large was treated as more likely a model error than a real edge. In the NBA those turned out to be the model's best picks, which is why they became the bets.</li>
       <li><b>Failed stress test</b> or <b>too little over breakeven</b>.</li>
       <li><b>Prop limit reached:</b> at most one prop per player, and five per game in the NBA (three in the NFL).</li>
     </ul>
@@ -515,7 +521,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><span class="pill p-cold">Role?</span> on an NFL over: the sim projects more than 1.33&times; the line, which often means it gives the player a bigger role than the books do. It is still a pick; check his workload first.</li>
       <li><span class="pill p-cold">Wind</span> on an NFL over (the total, or a passing / receiving prop): the forecast at kickoff has sustained wind of 15+ mph or gusts of 30+. The sim plays every game in calm, dry weather, and wind cuts passing and scoring far more than rain does, so these overs run high. Still a bet; no star, and kept out of parlays and Ace. The game card shows the forecast.
       <li><span class="pill p-hot">★ Hot</span> on a bet: that bet type (market, stat and side, e.g. "3-pointers unders") has 15+ graded bets and is +9% ROI or better this season, after adjusting for sample size: the record is judged as if 40 breakeven picks were added, so 49–22 counts for more than 9–6.</li>
-      <li><span class="pill p-hot">Big gap</span> on an NBA bet or lean: the sim's win chance is 30+ points above the market's no-vig chance. Through early December these went about 255&ndash;182 (+10% ROI at 1u), positive every week, while smaller edges lost. A stat group inside them that is &minus;5% or worse over 15+ graded is marked <b>weak group</b> and listed last. When the sim projects 26 minutes or fewer on a 45+ pt gap, the card warns that the books may expect a bigger role. Not used for the NFL, where the biggest gaps have lost.</li>
+      <li><span class="pill p-hot">Big gap</span> on an NBA bet or lean: the sim's win chance is 30+ points above the market's no-vig chance. Through early December these went about 255&ndash;182 (+10% ROI at 1u), positive every week, while smaller edges lost, so since Dec 8 they are the NBA's only bets (half a unit each; big-gap leans are ones past the five-per-game limit or in a skipped group). A stat group inside them that is &minus;5% or worse over 15+ graded is marked <b>weak group</b> and listed last. When the sim projects 26 minutes or fewer on a 45+ pt gap, the card warns that the books may expect a bigger role. Not used for the NFL, where the biggest gaps have lost.</li>
       <li><span class="pill p-cold">❄ Cold</span>: 15+ graded and &minus;9% or worse, adjusted the same way. Every ungraded bet also shows its bet type's record, tagged or not.</li>
       <li><b>Watch list</b> leans: a lean category (the reason it wasn't bet) that is up units over 30+ graded picks. <span class="pill p-hot">★ Top group</span> marks a stat group inside it with 15+ graded and +9% ROI, adjusted the same way.</li>
       <li><b>Shop</b> under a bet or lean: another of the books in the feed has a better price at the same line, or a better number (a lower line for an over, a higher one for an under). The edge and the graded result still use the listed price, which comes from the book with the lowest vig at the line most books post.</li>
@@ -534,7 +540,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     </ul>
 
     <h3>Results</h3>
-    <p>Picks show <span class="pill p-open">pending</span> until graded from the official box score the morning after. Then they show <span class="pill p-win">win</span>, <span class="pill p-loss">loss</span> or <span class="pill p-push">push</span> with units won or lost. Units are figured at the posted price: a win at &minus;110 pays +0.91u, a loss is &minus;1u.</p>
+    <p>Picks show <span class="pill p-open">pending</span> until graded from the official box score the morning after. Then they show <span class="pill p-win">win</span>, <span class="pill p-loss">loss</span> or <span class="pill p-push">push</span> with units won or lost. Units are figured at the posted price: a win at &minus;110 pays +0.91u, a loss is &minus;1u. NBA bets from Dec 8 are half a unit (+0.45u / &minus;0.5u); leans are always graded at 1u.</p>
 
     <h3 id="hp-sched">When it updates</h3>
     <p>Everything runs on a fixed schedule (Eastern time). A new board usually shows up here 15&ndash;30 minutes after its run starts. Until then the page keeps showing the last board.</p>
@@ -551,6 +557,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     <ul>
       <li><b>NBA / NFL</b> switches leagues. The buttons show each league's season record.</li>
       <li><b>Slate</b> shows one night (or NFL week) of game cards. Pick a date from the row above the cards. The <b>best picks</b> box (a sidebar on wide screens) gathers that slate's Ace picks, NBA <span class="pill p-hot">Big gap</span> picks, <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans in one list; tap one to jump to its game. On a graded slate it also shows how they did.</li>
+      <li><b>Build</b> solves a parlay to a payout you pick from tonight's props (paper only). Below it, the builder's own nightly slips (2 or 3 legs at +200 to +2500; 4-leg slips were dropped Dec 8 after going 0 for 26) are graded as a record.</li>
       <li><b>Parlays</b> shows the paper parlay tickets (learning only). A ticket the pre-game check finds broken (a leg ruled out, a line moved a point or more against it, or the ticket no longer +EV) is pulled before the games: no win or loss, and no replacement.</li>
       <li><b>Report</b> is the model's report card: how its win chances compare with the market's and with what actually happened (calibration), how much of its disagreement with the market has paid off (trust weight), closing-line value, the sim's game scores, margins and totals against the finals (next to the market's lines), spread and moneyline leans by how far the sim disagreed with the market, how close the player projections were to the box scores, and the week-by-week trend. It updates after every grading.</li>
       <li><b>Ledger</b> lists every pick. Filter by bets or leans, by market, and by lean reason; the record for whatever you've filtered shows above the table. Tap any row to jump to its game card.</li>
@@ -657,6 +664,7 @@ const SUF = {pts: 'points', ast: 'assists', reb: 'rebounds', 'P+R': 'pts+reb', '
   '3PM': '3-pointers', rec: 'receptions', 'rec yds': 'receiving yds', 'rush yds': 'rushing yds', 'rush att': 'rush attempts',
   'pass yds': 'passing yds', 'pass att': 'pass attempts', 'pass comp': 'completions'};
 const CATS = [['cap', 'Over 20-pt cap', 'Over cap', /20-pt cap/], ['limit', 'Prop limit', 'Prop limit', /prop limit/],
+  ['gap', 'Under 30-pt gap', 'Under 30', /30-pt gap/], ['paused', 'Staking paused', 'Paused', /staking paused/],
   ['be', 'Near breakeven', 'Near BE', /breakeven/], ['stress', 'Failed stress test', 'Stress', /stress test/], ['side', 'Side market', 'Side', /side market/]];
 const FORM = {};
 function parts(r) {
@@ -747,7 +755,7 @@ function legend() {
   return `<details class="legd"${matchMedia('(max-width:768px)').matches ? '' : ' open'}><summary>What the ★ / ❄ / big-gap / watch-list tags mean</summary><div class="notes legend">${HOT} bet type with 15+ graded and +9% ROI or better, adjusted for sample size${hot.length ? ': ' + esc(hot.join(', ')) : ' (none yet)'}.<br>
     ${COLD} 15+ graded and −9% or worse${cold.length ? ': ' + esc(cold.join(', ')) : ' (none yet)'}. Unmarked bets have fewer picks or are about breakeven.<br>
     <span class="pill p-cat">Watch list</span> lean categories up units over 30+ graded${cats.length ? ': ' + esc(cats.join(', ')) : ' (none yet)'}. ${TOP} a stat group inside one with 15+ graded and +9% ROI (adjusted)${tops.length ? ': ' + esc(tops.join(', ')) : ''}.<br>
-    ${LG === 'nba' ? `${GAPPILL} the sim's chance beats the market's by 30+ pts${f.gap && f.gap.all ? ': ' + frec(f.gap.all) + ' &middot; ' + fstat(f.gap.all) + ' this season, bets and leans at 1u' : ''}. Smaller edges (7&ndash;20 pts, most staked bets) have lost; the biggest gaps are where the model has won.<br>` : ''}
+    ${LG === 'nba' ? `${GAPPILL} the sim's chance beats the market's by 30+ pts${f.gap && f.gap.all ? ': ' + frec(f.gap.all) + ' &middot; ' + fstat(f.gap.all) + ' this season, bets and leans at 1u' : ''}. Smaller edges (7&ndash;20 pts, the old bets) have lost; the biggest gaps are where the model has won, so since Dec 8 they are the NBA's bets.<br>` : ''}
     <span class="dim">Season to date, recalculated after every grading. Tags show on picks that haven't been graded yet.</span></div></details>`;
 }
 
@@ -1069,6 +1077,12 @@ function boxSort(th) {
 }
 document.addEventListener('click', e => { const th = e.target.closest('.box2 th.srt'); if (th) boxSort(th); });
 document.addEventListener('keydown', e => { const th = e.target.closest && e.target.closest('.box2 th.srt'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); boxSort(th); } });
+/* Dec 8 review: NBA bets are half a unit from the Dec 8 slate; NFL staking paused from Week 14 (2026). */
+function stakeNote(g) {
+  const id = g.game_id || '';
+  if (/^\d{4}-\d\d-\d\d/.test(id)) return id.slice(0, 10) >= '2026-12-08' ? 'half a unit each' : '1 unit each';
+  return id.slice(0, 4) === '2026' && +id.slice(5, 7) >= 14 ? 'staking paused' : '1 unit each';
+}
 function card(g) {
   const bets = g.picks.filter(p => p.kind === 'bet'), ls = g.picks.filter(p => p.kind === 'lean');
   const homeFav = g.home_mean >= g.away_mean, f = g.final;
@@ -1099,7 +1113,7 @@ function card(g) {
     </div>
     ${outs ? `<div class="out">Out: ${outs}</div>` : ''}${g.weather ? `<div class="out">Forecast at kickoff: ${[g.weather.wind_mph != null ? `wind ${g.weather.wind_mph} mph` : '', g.weather.gust_mph != null ? `gusts ${g.weather.gust_mph}` : '', g.weather.precip_pct != null ? `${g.weather.precip_pct}% rain` : '', g.weather.temp_f != null ? `${g.weather.temp_f}&deg;F` : ''].filter(Boolean).join(' &middot; ')}${g.picks.some(p => p.wind) ? ' &middot; <b>windy: the sim plays it in calm weather</b>' : ''}</div>` : ''}
     ${g.updated ? `<div class="upd"><b>Updated for late news</b> &middot; ${esc(clockET(g.updated.at))}${(g.updated.changes || []).length ? ': ' + esc(g.updated.changes.join(', ')) : ''}. Projections, score and fair lines are re-simmed; each pick's percentages are from when it was priced.</div>` : ''}
-    <div class="sec"><span class="tag t-bet">Bet</span> 1 unit each <span class="cnt">${bets.length || 'none cleared the bar'}</span></div>
+    <div class="sec"><span class="tag t-bet">Bet</span> ${stakeNote(g)} <span class="cnt">${bets.length || (stakeNote(g) === 'staking paused' ? 'none: leans only' : 'none cleared the bar')}</span></div>
     ${bets.length ? `<div class="picks">${bets.map(p => pickCard(g, p)).join('')}</div>` : ''}
     ${leanTable(ls, g)}
     <details${FOCUS === g.game_id ? ' open' : ''}><summary>${f ? 'Box score: projected vs actual' : 'Projected box score'}</summary><div class="box2" data-g="${esc(g.game_id)}">${box(g, g.away)}${box(g, g.home)}</div>${g.lines && Object.keys(g.lines).length ? boxKey(g, f) : ''}</details>
@@ -1367,7 +1381,7 @@ async function renderLedger() {
     if (r.kind === 'bet') { const t = FORM[LG].bet[betKey(r)]; return t && t.tag ? `<span class="pill tg ${t.tag === 'hot' ? 'p-hot">★ Hot' : 'p-cold">❄ Cold'}</span>` : ''; }
     const lf = leanForm(r); return lf && lf.top ? '<span class="pill tg p-hot">★ Top group</span>' : ''; };
   const mk = m => m === 'prop' ? 'props' : m === 'total' ? 'totals' : 'sides';
-  const WHY = {cap: /20-pt cap/, limit: /prop limit/, stress: /stress test/, be: /breakeven/, side: /side market/};
+  const WHY = {cap: /20-pt cap/, gap: /30-pt gap/, paused: /staking paused/, limit: /prop limit/, stress: /stress test/, be: /breakeven/, side: /side market/};
   const rows = all.filter(r => (FILT.kind === 'all' || r.kind === FILT.kind) && (FILT.mkt === 'all' || mk(r.market) === FILT.mkt)
     && (FILT.why === 'all' || (r.kind === 'lean' && WHY[FILT.why].test(r.reason || ''))));
   const g = rows.filter(r => r.result), sumU = g.reduce((a, r) => a + (r.units || 0), 0);
@@ -1389,7 +1403,7 @@ async function renderLedger() {
     <section id="res" style="display:grid;gap:10px" aria-label="Results by ${LG === 'nfl' ? 'week' : 'night'}"></section>
     <div class="fbar" id="lf"><span class="f-lab">Show</span>${chip('kind', 'all', 'All')}${chip('kind', 'bet', 'Bets')}${chip('kind', 'lean', 'Leans')}
       <span class="ndiv"></span>${chip('mkt', 'all', 'Every market')}${chip('mkt', 'totals', 'Totals')}${chip('mkt', 'props', 'Props')}${chip('mkt', 'sides', 'Sides')}</div>
-    <div class="fbar" id="lf2"><span class="f-lab">Lean reason</span>${chip('why', 'all', 'Any')}${chip('why', 'cap', 'Over 20-pt cap')}${chip('why', 'limit', 'Prop limit')}${chip('why', 'be', 'Near breakeven')}${chip('why', 'stress', 'Failed stress test')}${chip('why', 'side', 'Side market')}</div>
+    <div class="fbar" id="lf2"><span class="f-lab">Lean reason</span>${chip('why', 'all', 'Any')}${chip('why', 'cap', 'Over 20-pt cap')}${LG === 'nba' ? chip('why', 'gap', 'Under 30-pt gap') : chip('why', 'paused', 'Staking paused')}${chip('why', 'limit', 'Prop limit')}${chip('why', 'be', 'Near breakeven')}${chip('why', 'stress', 'Failed stress test')}${chip('why', 'side', 'Side market')}</div>
     <div class="lsum">${rows.length} of ${all.length} picks${rows.length > LIM ? `, newest ${LIM} shown` : ''}.${tally}</div>
     <div class="tw"><table><thead><tr><th>Game</th><th>Pick</th><th class="hm"></th><th class="r">Price</th><th class="r hm">Model</th><th class="r hm">Result</th><th class="r">Units</th></tr></thead>
     <tbody>${body || '<tr><td colspan="7" class="dim">Nothing matches.</td></tr>'}</tbody></table></div>
@@ -1720,10 +1734,10 @@ function altSection(night) {
       : st('This night', N ? `${N.rungs.length} lines` : '—', N ? 'not graded yet' : 'none logged'))
     + st(`Since ${shortDate(A.nights[0].slate + 'T12:00:00-05:00')}`, `${tot.w} of ${tot.n} hit`, `expected ${tot.exp.toFixed(0)} &middot; ${sg(tot.n ? tot.u / tot.n : 0)} return`, tot.u >= 0 ? 'pos' : 'neg')
     + st('Nights up', `${gN.filter(n => n.rec.u > 0).length} of ${gN.length}`, gN.map(n => `<span class="${n.rec.u >= 0 ? 'pos' : 'neg'}">${sg(roi(n.rec))}</span>`).join(' '));
-  const head = `<div class="pan"><div class="pan-h"><span class="pan-t">Alt lines (test)</span><span class="cnote">tracked separately &middot; not in the bet record</span></div>
+  const head = `<div class="pan"><div class="pan-h"><span class="pan-t">Alt lines (test, ended Dec 7)</span><span class="cnote">tracked separately &middot; not in the bet record</span></div>
     <div class="rc-k">${tiles}</div>
-    <div class="notes" style="margin:10px 0">Every plus-money alt line the books post (+${A.price_range[0]} to +${A.price_range[1].toLocaleString()}) gets our chance from the same blend as Build: mostly the market, nudged toward the sim. Listed: lines at <b>+${Math.round(A.ev_bar * 100)}% EV or better</b> at the best of five books, grouped by player. One player's ladder wins or loses together, so a night swings hard (see <b>Nights up</b>). Prices are from the last pull before the games; check your book's number first. If you play any, keep it to a small part of a unit. Return assumes 1 unit on every line listed.</div>`;
-  if (!N || !N.rungs.length) return head + `<div class="dim" style="font-size:12.5px">${N ? 'No alt line cleared +' + Math.round(A.ev_bar * 100) + '% EV this night.' : 'No alt lines logged for this night (the test started ' + esc(shortDate(A.nights[0].slate + 'T12:00:00-05:00')) + ').'}</div></div>`;
+    <div class="notes" style="margin:10px 0">Every plus-money alt line the books post (+${A.price_range[0]} to +${A.price_range[1].toLocaleString()}) gets our chance from the same blend as Build: mostly the market, nudged toward the sim. Listed: lines at <b>+${Math.round(A.ev_bar * 100)}% EV or better</b> at the best of five books, grouped by player. One player's ladder wins or loses together, so a night swings hard (see <b>Nights up</b>). Prices are from the last pull before the games; check your book's number first. If you play any, keep it to a small part of a unit. Return assumes 1 unit on every line listed. <b>The test ended Dec 7:</b> lines at +3% EV or better lost about 11% over 4,797 graded, and our chances were no better than the market's, so no new alt lines are listed.</div>`;
+  if (!N || !N.rungs.length) return head + `<div class="dim" style="font-size:12.5px">${N ? 'No alt line cleared +' + Math.round(A.ev_bar * 100) + '% EV this night.' : 'No alt lines for this night: the test ran ' + esc(shortDate(A.nights[0].slate + 'T12:00:00-05:00')) + ' to Dec 7 and has ended.'}</div></div>`;
   const now = Date.now(), grp = {};
   for (const r of N.rungs) { const k = r[0] + '|' + r[1] + '|' + r[3]; (grp[k] = grp[k] || []).push(r); }
   const G = Object.values(grp).map(rs => ({rs: rs.sort((a, b) => a[4] - b[4]), best: Math.max(...rs.map(r => r[10]))}))
@@ -2000,8 +2014,8 @@ function bCalib(d) {
 function bAlt(d) {
   const a = d.alt; if (!a || !a.logged) return '';
   const P = x => (x * 100).toFixed(1) + '%', pr = a.price_range, fd = esc(shortDate(a.first + 'T12:00:00-05:00'));
-  const head = `<div class="pan"><div class="pan-h"><span class="pan-t">Alt lines: paper test</span><span class="cnote">learning only &middot; never bet, never a pick</span></div>
-    <p class="cnote" style="margin:0">Since ${fd}, every alt line priced +${pr[0]} to +${pr[1].toLocaleString()} (like 8+ rebounds at +265) gets our chance from the same blend as the builder and is checked against the box score. Alt lines sit in the tails, where sims miss most, so this has to prove itself before any of it is shown as a play. ${a.logged.toLocaleString()} logged over ${a.nights} night${a.nights === 1 ? '' : 's'}, ${a.plus_ev.toLocaleString()} at +${Math.round(a.ev_bar * 100)}% EV or more.</p>`;
+  const head = `<div class="pan"><div class="pan-h"><span class="pan-t">Alt lines: paper test (ended Dec 7)</span><span class="cnote">learning only &middot; never bet, never a pick</span></div>
+    <p class="cnote" style="margin:0">Since ${fd}, every alt line priced +${pr[0]} to +${pr[1].toLocaleString()} (like 8+ rebounds at +265) gets our chance from the same blend as the builder and is checked against the box score. Alt lines sit in the tails, where sims miss most, so this had to prove itself before any of it was shown as a play. It didn't: the test ended Dec 7 (lines at +3% EV or better lost about 11%, and our chances were no better than the market's). ${a.logged.toLocaleString()} logged over ${a.nights} night${a.nights === 1 ? '' : 's'}, ${a.plus_ev.toLocaleString()} at +${Math.round(a.ev_bar * 100)}% EV or more.</p>`;
   if (!a.bins || !a.bins.length) return head + `<div class="dim" style="font-size:12.5px;margin-top:6px">The first results come in once tonight's games are graded.</div></div>`;
   const rows = a.bins.map(b => `<tr><td>${b[0]}&ndash;${b[0] + 5}%</td><td class="r hm">${b[1].toLocaleString()}</td><td class="r"><b>${P(b[2])}</b></td><td class="r"><b class="${Math.abs(b[5] - b[2]) <= 0.02 ? 'pos' : 'neg'}">${P(b[5])}</b></td><td class="r hm">${P(b[3])}</td><td class="r hm">${P(b[4])}</td></tr>`).join('');
   const evr = (a.ev || []).map(e => `<tr><td>${esc(e[0])}</td><td class="r">${e[1].toLocaleString()}</td><td class="r hm">${P(e[2])}</td><td class="r">${P(e[3])}</td><td class="r"><b class="${e[4] >= 0 ? 'pos' : 'neg'}">${e[4] >= 0 ? '+' : ''}${(e[4] * 100).toFixed(1)}%</b></td></tr>`).join('');
@@ -2028,7 +2042,7 @@ function bRecord(d) {
       <div class="tk-f">${s.result ? `<span class="pill p-${esc(s.result)}">${esc(s.result)}</span><span class="u ${ucls(s.units)}">${un(s.units)}</span>` : '<span class="pill p-open">pending</span><span class="dim">Settles when every leg is graded</span>'}</div></div>`).join('');
   return `<div class="pan"><div class="pan-h"><span class="pan-t">The builder's own slips</span><span class="cnote">paper only &middot; never bet, never in the record</span></div>
     <div class="rc-k">${tiles}</div>
-    <div class="notes" style="margin:6px 0">After every pricing run the builder answers each preset (2, 3 and 4 legs at +200, +500, +1000 and +2500) with the same rule as the button, legs from different games at one book, each player on one slip a night, and logs it before tip. That record is how you'll know whether the button is any good: wins against the expected count, and units at 1u a slip.</div>
+    <div class="notes" style="margin:6px 0">After every pricing run the builder answers each preset (2 and 3 legs at +200, +500, +1000 and +2500; 4-leg presets ran until Dec 7 and were dropped after going 0 for 26) with the same rule as the button, legs from different games at one book, each player on one slip a night, and logs it before tip. That record is how you'll know whether the button is any good: wins against the expected count, and units at 1u a slip.</div>
     ${bar}${nhead}
     ${tk ? `<div class="tks">${tk}</div>` : `<div class="dim" style="font-size:12.5px">The first slips are logged with the ${esc(shortDate(d.live_from + 'T12:00:00-05:00'))} slate.</div>`}</div>`;
 }
@@ -2173,7 +2187,7 @@ async function renderReport() {
     return `<tr><td>${lab}</td><td class="r">${t.w + t.l + t.p}<span class="sub">${t.b} bets</span></td><td class="r">${t.w}–${t.l}${t.p ? '–' + t.p : ''}</td><td class="r u ${ucls(t.u)}">${un(Math.round(t.u * 100) / 100)}</td><td class="r">${rs(roi(t))}</td><td class="r hm">${t2.w + t2.l ? `${t2.w}–${t2.l} · ` : ''}${rs(roi(t2))}</td></tr>`; }).join('') : '';
   const ebPan = eb ? `<div class="pan"><div class="pan-h"><span class="pan-t">Props by edge size</span><span class="cnote">sim's chance minus the market's · bets and leans</span></div>
       ${tw('<th>Sim minus market</th><th class="r">Picks</th><th class="r">Record</th><th class="r">Units</th><th class="r">ROI</th><th class="r hm">Last 3 weeks</th>', eb)}
-      <div class="cnote">Every graded prop, bets at their stake and leans at 1u. Bets are the 7&ndash;20 pt band; bigger gaps are logged as leans. If the bigger gaps keep winning while the smaller edges lose, the model's value is in its biggest disagreements, not in the band it bets.</div></div>` : '';
+      <div class="cnote">Every graded prop, bets at their stake and leans at 1u. Until Dec 7 the bets were the 7&ndash;20 pt band and bigger gaps were leans; ${LG === 'nba' ? 'since Dec 8 the NBA bets only the 30+ pt row, at half a unit, because that is where the model has paid.' : 'NFL staking is paused since Dec 8, so new picks here are all leans.'}</div></div>` : '';
   const G = d.games, f1 = v => v == null ? '—' : v.toFixed(1), sg1 = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
   const gamesPan = G ? `<div class="pan"><div class="pan-h"><span class="pan-t">Game scores vs finals</span><span class="cnote">${G.n} games · average miss, lower is better</span></div>
       ${tw('<th></th><th class="r">Sim</th><th class="r">Market</th><th class="r">Sim closer</th>',
