@@ -338,6 +338,34 @@ details.sp-g>.sp-l{padding:0 8px 8px}
 .bm-leg.soft{border-color:var(--green-border);background:color-mix(in srgb,var(--green-bg) 45%,var(--surface-2))}.bm-leg.soft i{color:var(--green-text);opacity:.75}
 .bm-leg.on{background:var(--text);color:var(--bg);border-color:var(--text)}.bm-leg.on i,.bm-leg.on b{color:var(--bg)}
 @media(max-width:768px){.bm-t{grid-template-columns:repeat(2,minmax(0,1fr))}.bm-pl{grid-template-columns:minmax(0,1fr)}.bm-pn{order:0}.bm-h{order:1;padding-top:2px}.bm-legs{order:2}.bm-go{margin-left:0;width:100%}.bm-q{min-width:0;width:100%}}
+.ev-g{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.ev-g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#ev-d{position:sticky;top:120px}}
+.ev-ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ev-ch .fb{padding:7px 11px}
+@media(max-width:768px){.ev-ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}.ev-ch::-webkit-scrollbar{display:none}.ev-x b{font-size:16px}.ev-pn{font-size:19px}}
+.ev-q{width:100%;box-sizing:border-box;font-size:14px;padding:11px 12px}
+.ev-list{display:grid;gap:8px}
+.ev-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);cursor:pointer;text-align:left;font:inherit;color:var(--text);width:100%}
+.ev-row:hover{border-color:var(--border-h)}.ev-row.on{border-color:var(--green-text);box-shadow:inset 0 0 0 1px var(--green-text)}
+.ev-row:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.ev-m{display:grid;gap:2px;min-width:0}.ev-n{font-weight:800;font-size:14px}.ev-n .pill{font-size:9px;padding:1px 6px;vertical-align:2px;margin-left:4px}
+.ev-s{font-size:13px}.ev-sd.o{color:var(--blue-text)}.ev-sd.u{color:var(--amber-text)}
+.ev-p{font-size:12.5px}.ev-p b{font-family:'JetBrains Mono',monospace;font-weight:700}
+.ev-x{display:grid;justify-items:end;align-content:center;text-align:right}.ev-x b{font:800 18px 'JetBrains Mono',monospace}.ev-x .dim{font-size:11px}
+.ev-w{grid-column:1/-1;font-size:12px;color:var(--text-3)}.ev-w .ok{color:var(--green-text);font-weight:600}
+.ev-h{display:flex;gap:12px;align-items:center}.ev-tm{flex:0 0 auto;width:46px;height:46px;border-radius:10px;background:var(--surface-3);border:1px solid var(--border);display:grid;place-items:center;font:800 12px 'JetBrains Mono',monospace}
+.ev-pn{font-weight:800;font-size:22px;letter-spacing:-.02em;line-height:1.15}
+.ev-best{position:relative;border:1px solid var(--green-border);background:var(--green-bg);border-radius:9px;padding:12px 14px 12px;font-size:13.5px;display:grid;gap:4px}
+.ev-best.none{border-color:var(--border);background:var(--surface-2)}
+.ev-k{font:700 10px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--green-text)}.ev-best.none .ev-k{color:var(--text-3)}
+.ev-big{font:800 20px 'JetBrains Mono',monospace;justify-self:end}
+.ev-t{border:1px solid var(--border);border-radius:9px;overflow:hidden}.ev-t .tw{border:0;border-radius:0}
+.ev-th{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:12.5px}
+.ev-sm{font-size:11px;font-weight:700}.ev-bt{font-size:11px;padding:4px 9px}
+.ev-bk{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:10px 12px;border-top:1px solid var(--border)}
+.ev-bc{border:1px solid var(--border);border-radius:7px;padding:7px 9px;font-size:12px;display:grid;gap:2px}.ev-bc.off{opacity:.5}
+.ev-bc>div:not(.ev-bn){display:flex;justify-content:space-between}.ev-bc b{font-family:'JetBrains Mono',monospace}.ev-bn{font-weight:700;color:var(--gold)}
+.ev-pk{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:13px}.ev-pk .sub{display:block;font-size:11.5px;color:var(--text-3);margin-top:2px}
+.ev-r{display:grid;justify-items:end;gap:3px;flex:0 0 auto}.ev-r .u{font:700 12px 'JetBrains Mono',monospace}
+.ev-nt{font:700 10.5px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-top:6px}
 .pan{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;box-shadow:var(--shadow);display:grid;gap:10px;align-content:start;min-width:0}
 .pan-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .pan-t{font-weight:800;font-size:14px;letter-spacing:-.01em}
@@ -459,7 +487,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
   <div id="noti" role="status" hidden></div>
   <div class="lg">
     <div class="lg" id="leagues" role="group" aria-label="League"></div>
-    <div class="vw" role="group" aria-label="View"><button type="button" data-v="slate">Slate</button><button type="button" data-v="build">Build</button><button type="button" data-v="ledger">Ledger</button><button type="button" data-v="parlays">Parlays</button><button type="button" data-v="report">Report</button></div>
+    <div class="vw" role="group" aria-label="View"><button type="button" data-v="slate">Slate</button><button type="button" data-v="build">Build</button><button type="button" data-v="ev" id="v-ev" hidden>+EV</button><button type="button" data-v="ledger">Ledger</button><button type="button" data-v="parlays">Parlays</button><button type="button" data-v="report">Report</button></div>
   </div>
   <div class="stats" id="season"></div>
   <div id="view"><div class="empty">Loading&hellip;</div></div>
@@ -539,6 +567,17 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><span class="pill p-cat">Rebuilt from ledger</span> slates were built after the fact from leans priced before tracking began, using only results known at the time. They are shown separately from the tracked record.</li>
     </ul>
 
+    <div id="hp-ev" hidden>
+    <h3>+EV board (signed in only)</h3>
+    <p>The <b>+EV</b> tab (NBA, since Dec 8, 2026) lists every main-line prop where one book pays more than the market's <b>fair price</b>: every book's price with its cut taken out, averaged. <b>+3% vs fair</b> means a $100 bet at that book is worth about $3 more than fair. It runs on the same five books the sim uses (DraftKings, FanDuel, BetMGM, Caesars, ESPN BET), at the 2:15 PM prices, so edges are small and few, and some are gone by tip.</p>
+    <ul>
+      <li>Under each price, <b>our chance</b> (the market pulled toward the sim, the same number Build uses) next to the chance the price needs. <b class="pos">✓ Sim agrees</b> when ours makes it +3% EV or better.</li>
+      <li><b>My books</b> picks which books count for the best price; it stays in your browser.</li>
+      <li>Tap a player for every market he has tonight: fair over, ours, the sim alone, the best over and under, and each book's prices.</li>
+      <li><span class="pill p-open">tracked</span> picks are the paper record: +EV vs fair and the sim agrees, best one per player a night, across all five books, 1u at the pricing price. Never bet. Nights before Dec 8 were rebuilt from the saved pricing-time legs.</li>
+    </ul>
+    </div>
+
     <h3>Results</h3>
     <p>Picks show <span class="pill p-open">pending</span> until graded from the official box score the morning after. Then they show <span class="pill p-win">win</span>, <span class="pill p-loss">loss</span> or <span class="pill p-push">push</span> with units won or lost. Units are figured at the posted price: a win at &minus;110 pays +0.91u, a loss is &minus;1u. NBA bets from Dec 8 are half a unit (+0.45u / &minus;0.5u); leans are always graded at 1u.</p>
 
@@ -558,6 +597,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><b>NBA / NFL</b> switches leagues. The buttons show each league's season record.</li>
       <li><b>Slate</b> shows one night (or NFL week) of game cards. Pick a date from the row above the cards. The <b>best picks</b> box (a sidebar on wide screens) gathers that slate's Ace picks, NBA <span class="pill p-hot">Big gap</span> picks, <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans in one list; tap one to jump to its game. On a graded slate it also shows how they did.</li>
       <li><b>Build</b> solves a parlay to a payout you pick from tonight's props (paper only). Below it, the builder's own nightly slips (2 or 3 legs at +200 to +2500; 4-leg slips were dropped Dec 8 after going 0 for 26) are graded as a record.</li>
+      <li id="hp-ev2" hidden><b>+EV</b> (signed in only) lists the props where a book pays more than the fair price, with the sim's check beside each; see <b>+EV board</b> above.</li>
       <li><b>Parlays</b> shows the paper parlay tickets (learning only). A ticket the pre-game check finds broken (a leg ruled out, a line moved a point or more against it, or the ticket no longer +EV) is pulled before the games: no win or loss, and no replacement.</li>
       <li><b>Report</b> is the model's report card: how its win chances compare with the market's and with what actually happened (calibration), how much of its disagreement with the market has paid off (trust weight), closing-line value, the sim's game scores, margins and totals against the finals (next to the market's lines), spread and moneyline leans by how far the sim disagreed with the market, how close the player projections were to the box scores, and the week-by-week trend. It updates after every grading.</li>
       <li><b>Ledger</b> lists every pick. Filter by bets or leans, by market, and by lean reason; the record for whatever you've filtered shows above the table. Tap any row to jump to its game card.</li>
@@ -650,7 +690,7 @@ const getJSON = async u => { const r = await fetch(u, {cache: 'no-cache'}); if (
 function readHash() {
   const [lg, v, n] = location.hash.slice(1).split('/');
   if (LEAGUES[lg]) LG = lg;
-  if (v === 'slate' || v === 'ledger' || v === 'parlays' || v === 'report' || v === 'build' || v === 'player') VIEW = v;
+  if (v === 'slate' || v === 'ledger' || v === 'parlays' || v === 'report' || v === 'build' || v === 'player' || (v === 'ev' && OWNER)) VIEW = v;
   if (VIEW === 'player') { let nm = null; try { nm = decodeURIComponent(n || ''); } catch (e) {} if (nm !== PLR) { PTEAM = null; } PLR = nm || null; if (!PLR) VIEW = 'ledger'; NID = null; return; }
   NID = n || null; if (VIEW === 'parlays') { PN[LG] = n || null; NID = null; }
 }
@@ -2046,7 +2086,7 @@ function bRecord(d) {
     ${bar}${nhead}
     ${tk ? `<div class="tks">${tk}</div>` : `<div class="dim" style="font-size:12.5px">The first slips are logged with the ${esc(shortDate(d.live_from + 'T12:00:00-05:00'))} slate.</div>`}</div>`;
 }
-async function renderBuild() {
+async function bLoad() {                  // builder.json, shared by Build and the +EV view (Dec 8)
   if (BLD.lg !== LG) {                       // NFL since Nov 11: the builder's state is per league
     Object.assign(BLD, {lg: LG, d: undefined, night: null, slip: [], lock: [], alts: [], ai: 0, q: '', book: '', open: {}, hopen: {}, sopen: {},
       stats: Object.fromEntries(Object.keys(BPROPS[LG]).map(k => [k, 1]))});
@@ -2061,6 +2101,9 @@ async function renderBuild() {
       });
     } catch (e) { BLD.d = null; }
   }
+}
+async function renderBuild() {
+  await bLoad();
   const d = BLD.d;
   if (!d) { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The slip builder starts with the next pricing run.</div>`; return; }
   const c = d.current, legs = bLegs();
@@ -2137,6 +2180,144 @@ async function renderBuild() {
     const y = scrollY; renderBuild(); scrollTo(0, y);
   };
   $('bm-q').oninput = e => { BLD.q = e.target.value; $('bm-pick').innerHTML = bPicker(); };
+}
+
+/* ---------- +EV board (Dec 8, signed in only) ----------
+   Dylan saw an OddsJam-style +EV panel and asked for one beside the sims, not instead of them. MKB's data can't be
+   used (its terms ban sharing it), so this runs on our own SportsGameOdds prices: the five free-tier books in
+   builder.json (main-line props priced at the 2:15 PM run, every book's two-way price).
+   vs fair = market no-vig (mean over the books) x the best price among MY BOOKS - 1: a book paying more than the others.
+   Sim check = our blended chance (market + k x (sim - market), Build's number) against the price's breakeven;
+   ✓ when that is +3% EV or better (Build's bar). The paper record (builder.json `ev`, ev_board.py in nba-sim-ledger)
+   tracks those ✓ picks across all five books, one per player a night, 1u at the pricing-time best price. */
+const OWNER = /(?:^|;\s*)cc_in=1/.test(document.cookie);
+if (OWNER) { document.getElementById('v-ev').hidden = false; document.getElementById('hp-ev').hidden = false; document.getElementById('hp-ev2').hidden = false; }
+const EVB = ['BetMGM', 'Caesars', 'DraftKings', 'ESPN BET', 'FanDuel'];
+const EV = {side: 'both', agree: 0, long: 0, stat: 'all', q: '', sel: null, open: {}, books: null, rn: 0};
+try { const s = JSON.parse(localStorage.getItem('simev') || '{}'); if (Array.isArray(s.books) && s.books.length) EV.books = s.books; } catch (e) {}
+const evBooks = () => new Set(EV.books || EVB);
+const evSave = () => { try { localStorage.setItem('simev', JSON.stringify({books: EV.books})); } catch (e) {} };
+const EVST = {all: 'Every market', pts: 'Points', reb: 'Rebounds', ast: 'Assists', fg3m: 'Threes', pr: 'P+R', pa: 'P+A', ra: 'R+A', pra: 'PRA'};
+const sideH = (sd, line) => `<b class="ev-sd ${sd === 'Over' ? 'o' : 'u'}">${sd} ${line}</b>`;
+const opp = l => { const [a, h] = l.matchup.split(' @ '); return l.team === a ? `@ ${h}` : `vs ${a}`; };
+function evPrice(l, my) {                  // best price among the chosen books, the next best elsewhere, and the EVs
+  const pr = Object.entries(l.prices).filter(([b, v]) => my.has(b) && v != null).sort((a, b) => b[1] - a[1]);
+  if (!pr.length) return null;
+  const [bk, bp] = pr[0], D = bdec(bp);
+  return {bk, bp, D, rest: pr.length > 1 ? pr[1][1] : null, mev: l.p_mkt * D - 1, oev: l.p * D - 1, be: 1 / D, n: pr.length};
+}
+function evLegs() {
+  const c = BLD.d && BLD.d.current, now = Date.now(), my = evBooks(), all = new Set(EVB);
+  if (!c) return [];
+  const out = [];
+  for (const l of c.legs) {
+    if (new Date(l.start).getTime() <= now) continue;
+    const x = evPrice(l, my); if (!x) continue;
+    const a = evPrice(l, all);
+    out.push(Object.assign({}, l, x, {trk: a && a.mev > 0 && a.oev >= minEV()}));
+  }
+  const best = {};                           // tracked = the paper rule: all five books, one per player (highest our EV)
+  for (const l of out) if (l.trk && (!best[l.player] || l.oev > best[l.player].oev)) best[l.player] = l;
+  for (const l of out) l.trk = best[l.player] === l;
+  return out;
+}
+const evWhy = l => l.oev >= minEV()
+  ? `<span class="ok">✓ Sim agrees: ${pct(l.p)} to hit, the price needs ${pct(l.be)}</span>`
+  : l.oev > 0 ? `Sim barely agrees: ${pct(l.p)} to hit, the price needs ${pct(l.be)}`
+  : `Sim's not convinced: ${pct(l.p)} to hit, the price needs ${pct(l.be)}`;
+function evRow(l) {
+  const k = l.game_id + '|' + l.player;
+  return `<button type="button" class="ev-row${EV.sel === k ? ' on' : ''}" data-ev="${esc(k)}">
+    <span class="ev-m"><span class="ev-n">${esc(l.player)}${l.trk ? ' <span class="pill p-open" title="On the paper record: market +EV and our chance +3% EV or better, best one per player">tracked</span>' : ''}</span>
+      <span class="ev-s">${sideH(l.side, l.line)} ${esc(STATW[l.stat] || l.stat)} <span class="dim">&middot; ${esc(l.team)} ${esc(opp(l))} &middot; ${esc(clockET(l.start))}</span></span>
+      <span class="ev-p"><b>${odds(l.bp)}</b> <span class="bk">${esc(l.bk)}</span>${l.rest != null ? ` <span class="dim">&middot; the rest ${odds(l.rest)}</span>` : ''}</span></span>
+    <span class="ev-x"><b class="pos">+${(l.mev * 100).toFixed(1)}%</b><span class="dim">vs fair price</span></span>
+    <span class="ev-w">${evWhy(l)}</span></button>`;
+}
+function evDetail(legs, k) {
+  const mine = legs.filter(l => l.game_id + '|' + l.player === k);
+  if (!mine.length) return `<div class="dim" style="font-size:12.5px">Tap a player on the board to see every market he has tonight.</div>`;
+  const l0 = mine[0], top = mine.filter(l => l.mev > 0).sort((a, b) => b.mev - a.mev)[0];
+  const by = {}; for (const l of mine) (by[l.stat] = by[l.stat] || {})[l.side] = l;
+  const keys = Object.keys(EVST).filter(s => by[s]), shown = EV.stat === 'all' ? keys : keys.filter(s => s === EV.stat);
+  const cell = l => l ? `<b class="mono">${odds(l.bp)}</b> <span class="bk">${esc(l.bk)}</span> <span class="${l.mev > 0 ? 'pos' : 'neg'} mono ev-sm">${l.mev > 0 ? '+' : '−'}${Math.abs(l.mev * 100).toFixed(1)}%</span>` : '<span class="dim">—</span>';
+  const block = s => {
+    const o = by[s].Over, u = by[s].Under, a = o || u, best = Math.max(o ? o.mev : -1, u ? u.mev : -1), bid = k + '|' + s;
+    const books = [...new Set([o, u].filter(Boolean).flatMap(l => Object.keys(l.prices)))].sort();
+    const grid = EV.open[bid] ? `<div class="ev-bk">${books.map(b => `<div class="ev-bc${evBooks().has(b) ? '' : ' off'}"><div class="ev-bn">${esc(b)}</div>
+        <div><span class="dim">Over</span><b class="${o && o.bk === b && o.mev > 0 ? 'pos' : ''}">${o && o.prices[b] != null ? odds(o.prices[b]) : '—'}</b></div>
+        <div><span class="dim">Under</span><b class="${u && u.bk === b && u.mev > 0 ? 'pos' : ''}">${u && u.prices[b] != null ? odds(u.prices[b]) : '—'}</b></div></div>`).join('')}</div>` : '';
+    return `<div class="ev-t"><div class="ev-th"><span><b>${esc((STATW[s] || s).toUpperCase())}</b> <span class="dim">main line ${a.line}</span></span><span>${best > 0 ? `<b class="pos mono">+${(best * 100).toFixed(1)}%</b> ` : ''}<button type="button" class="tbtn ev-bt" data-bk="${esc(bid)}">${EV.open[bid] ? 'Hide books' : 'Books'}</button></span></div>
+      <div class="tw"><table><thead><tr><th>Line</th><th>Fair over</th><th>Ours over</th><th class="hm">Sim over</th><th>Best over</th><th>Best under</th></tr></thead>
+      <tbody><tr><td class="mono"><b>${a.line}</b></td><td class="mono">${o ? pct(o.p_mkt) : u ? pct(1 - u.p_mkt) : '—'}</td><td class="mono">${o ? pct(o.p) : u ? pct(1 - u.p) : '—'}</td><td class="mono hm">${o ? pct(o.p_sim) : u ? pct(1 - u.p_sim) : '—'}</td>
+        <td>${cell(o)}</td><td>${cell(u)}</td></tr></tbody></table></div>${grid}</div>`;
+  };
+  return `<div class="ev-h"><span class="ev-tm">${esc(l0.team)}</span><div><div class="ev-pn">${esc(l0.player)}</div><div class="dim" style="font-size:12.5px">${esc(l0.team)} &middot; ${esc(opp(l0))} &middot; ${esc(tip(l0.start))} &middot; <a class="pl" href="${plHref(l0.player)}">player page</a></div></div></div>
+    ${top ? `<div class="ev-best"><div class="ev-k">His best price</div><div>${sideH(top.side, top.line)} ${esc(STATW[top.stat] || top.stat)} &middot; <b class="mono">${odds(top.bp)}</b> <span class="bk">${esc(top.bk)}</span>${top.rest != null ? `, the rest ${odds(top.rest)}` : ''} &middot; <span class="ev-w">${evWhy(top)}</span></div><b class="pos ev-big">+${(top.mev * 100).toFixed(1)}%</b></div>`
+      : `<div class="ev-best none"><div class="ev-k">No +EV price for him</div><div class="dim">Every book is at or under the fair price on his main lines.</div></div>`}
+    <div class="ev-ch">${keys.length > 1 ? ['all', ...keys].map(s => `<button type="button" class="fb${EV.stat === s ? ' on' : ''}" data-dst="${s}">${EVST[s]}</button>`).join('') : ''}</div>
+    ${shown.map(block).join('')}
+    <div class="cnote">Fair = the market's no-vig chance (every book's price with its cut taken out, averaged). Ours = fair pulled toward the sim by k = ${BLD.d.current.k.toFixed(2)}. Sim = the sim alone, shown for reference: on its own it has been overconfident. % after a price = how much better it pays than fair.</div>`;
+}
+function evRecord(R) {
+  if (!R) return '';
+  const lr = R.live, bf = R.backfill, ps = R.picks || [];
+  const nights = [...new Set(ps.map(x => x.slate))].slice(0, 8);
+  const res = x => x.result === 'win' ? '<span class="pill p-win">Win</span>' : x.result === 'loss' ? '<span class="pill p-loss">Loss</span>' : x.result ? `<span class="pill">${x.result === 'void' ? 'Void' : 'Push'}</span>` : '<span class="pill p-open">Open</span>';
+  const row = x => `<div class="ev-pk"><span><b>${esc(x.player)}</b> ${sideH(x.side, x.line)} ${esc(STATW[x.stat] || x.stat)} <span class="dim">&middot; ${esc(x.matchup)}</span><span class="sub">${odds(x.price)} <span class="bk">${esc(x.book)}</span> &middot; +${(x.mev * 100).toFixed(1)}% vs fair &middot; ours ${pct(x.p)} (+${(x.ev * 100).toFixed(1)}%)${x.actual != null ? ` &middot; finished with <b class="${x.result === 'win' ? 'pos' : x.result === 'loss' ? 'neg' : ''}">${x.actual}</b>${x.min != null ? ` · ${x.min} min` : ''}` : x.result === 'void' ? ' &middot; did not play' : ''}</span></span>
+    <span class="ev-r">${res(x)}${x.units != null && x.result !== 'void' ? `<span class="u ${ucls(x.units)}">${un(x.units)}</span>` : ''}</span></div>`;
+  const sum = (lab, t) => `${lab} <b>${t.w}–${t.l}${t.p ? '–' + t.p : ''}</b>, <b class="${ucls(t.units)}">${un(t.units)}</b>${t.w + t.l ? ` (${t.expected.toFixed(1)} wins expected)` : ''}`;
+  return `<div class="pan"><div class="pan-h"><span class="pan-t">Paper record: market and sim agree</span><span class="cnote">never bet &middot; 1u each at the 2:15 PM best price</span></div>
+    <div class="lsum">${sum('Live from Dec 8', lr)}${lr.open ? ` &middot; ${lr.open} open` : ''}<br>${sum('Backfill Nov 9 – Dec 7', bf)}<br>${sum('Overs', R.overs)} &middot; ${sum('Unders', R.unders)}</div>
+    ${nights.map(n => `<div class="ev-nt">${esc(shortDate(n + 'T12:00:00-05:00'))}${n < R.live_from ? ' <span class="pill" style="border-style:dashed">backfill</span>' : ''}</div>${ps.filter(x => x.slate === n).map(row).join('')}`).join('')}
+    <div class="cnote">The rule: a book pays more than the fair price (+EV vs fair) and our chance still makes it +${Math.round(R.min_ev * 100)}% EV at that price, best one per player a night, across all five books. Backfill nights were rebuilt from the legs saved at each night's pricing, after the fact, so the live record is the one to judge. Each pick is the 2:15 PM price; by tip some of these move.</div></div>`;
+}
+async function renderEV() {
+  if (LG !== 'nba') { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The +EV board is NBA only for now (NFL staking is paused).</div>`; return; }
+  await bLoad();
+  const d = BLD.d, c = d && d.current;
+  if (!c) { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The +EV board fills in after the next pricing run.</div>`; return; }
+  const legs = evLegs(), my = evBooks(), q = EV.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const plus = legs.filter(l => l.mev > 0);
+  let board = plus.filter(l => (EV.side === 'both' || l.side === EV.side) && (!EV.agree || l.oev >= minEV()) && (!EV.long || l.bp > 200)
+    && (EV.stat === 'all' || l.stat === EV.stat)
+    && (!q || (l.player + ' ' + l.team + ' ' + (STATW[l.stat] || '') + ' ' + l.matchup).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').includes(q)));
+  board.sort((a, b) => b.mev - a.mev);
+  if (!EV.sel || !legs.some(l => l.game_id + '|' + l.player === EV.sel)) EV.sel = board[0] ? board[0].game_id + '|' + board[0].player : null;
+  const R = d.ev, agree = plus.filter(l => l.oev >= minEV()).length;
+  $('season').innerHTML = st('On the board', `${plus.length} +EV`, `${agree} the sim agrees with &middot; ${legs.length ? new Set(legs.map(l => l.game_id)).size : 0} games still to tip`)
+    + st('Paper record', R ? rec(R.live) : '—', R ? `${un(R.live.units)} &middot; live from Dec 8` : 'starts tonight', R ? ucls(R.live.units) : '')
+    + st('Backfill', R ? rec(R.backfill) : '—', R ? `${un(R.backfill.units)} &middot; Nov 9 – Dec 7` : '', R ? ucls(R.backfill.units) : '')
+    + st('Prices from', esc(clockET(c.built_at)), `${esc(shortDate(c.slate + 'T12:00:00-05:00'))} pricing run &middot; lines move after`)
+    + st('My books', `${my.size} of 5`, 'the free feed');
+  const ch = (g, v, l, on) => `<button type="button" class="fb${on ? ' on' : ''}" data-eg="${g}" data-ev2="${v}" aria-pressed="${!!on}">${l}</button>`;
+  $('view').innerHTML = `<div style="display:grid;gap:12px" id="ev-root">
+    <div class="pan"><input class="bm-q ev-q" id="ev-q" placeholder="Search a player, team or prop: hield points, rebounds, CHI" value="${esc(EV.q)}" aria-label="Search">
+      <div class="ev-ch">${ch('side', 'both', 'Overs + unders', EV.side === 'both')}${ch('side', 'Over', 'Overs', EV.side === 'Over')}${ch('side', 'Under', 'Unders', EV.side === 'Under')}<span class="ndiv"></span>${ch('agree', 1, '✓ Sim agrees', EV.agree)}${ch('long', 1, 'Long shots (over +200)', EV.long)}</div>
+      <div class="ev-ch">${Object.entries(EVST).map(([k, v]) => ch('stat', k, v, EV.stat === k)).join('')}</div>
+      <div class="ev-ch"><span class="f-lab">My books</span>${EVB.map(b => ch('book', b, b, my.has(b))).join('')}</div>
+      <div class="cnote"><b>+EV</b> means one book pays more than the market's fair price: every book's price with its cut taken out, averaged. +3% means a $100 bet there is worth $3 more than fair, on average. Under each price, our chance (the market pulled toward the sim) next to the chance the price needs; <b class="pos">✓</b> when it clears by 3%+. Five books only (our free feed), so edges are small and few; prices are from the ${esc(clockET(c.built_at))} run.</div></div>
+    <div class="ev-g">
+      <div class="pan"><div class="pan-h"><span class="pan-t">Best +EV on the board <span class="cnt">${board.length} price${board.length === 1 ? '' : 's'}</span></span></div>
+        <div class="ev-list">${board.length ? board.map(evRow).join('') : `<div class="dim" style="font-size:12.5px">${plus.length ? 'Nothing matches these filters.' : 'No book is paying over the fair price on anything still to tip. With five books that happens.'}</div>`}</div></div>
+      <div class="pan" id="ev-d">${evDetail(legs, EV.sel)}</div>
+    </div>
+    ${evRecord(R)}</div>`;
+  const ctl = e => {
+    const b = e.target.closest('button[data-eg]'); if (!b) return false;
+    const g = b.dataset.eg, v = b.dataset.ev2;
+    if (g === 'side') EV.side = v; else if (g === 'agree') EV.agree = EV.agree ? 0 : 1; else if (g === 'long') EV.long = EV.long ? 0 : 1; else if (g === 'stat') EV.stat = v;
+    else if (g === 'book') { const s = evBooks(); if (s.has(v)) { if (s.size > 1) s.delete(v); } else s.add(v); EV.books = EVB.filter(x => s.has(x)); evSave(); }
+    const y = scrollY; renderEV(); scrollTo(0, y); return true;
+  };
+  $('ev-root').onclick = e => {
+    if (ctl(e)) return;
+    const r = e.target.closest('[data-ev]');
+    if (r) { EV.sel = r.dataset.ev; const y = scrollY; renderEV(); scrollTo(0, y); if (matchMedia('(max-width:999px)').matches) $('ev-d').scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
+    const s = e.target.closest('[data-dst]'); if (s) { EV.stat = s.dataset.dst; const y = scrollY; renderEV(); scrollTo(0, y); return; }
+    const k = e.target.closest('[data-bk]'); if (k) { EV.open[k.dataset.bk] = !EV.open[k.dataset.bk]; $('ev-d').innerHTML = evDetail(evLegs(), EV.sel); }
+  };
+  $('ev-q').oninput = e => { EV.q = e.target.value; const pos = e.target.selectionStart; renderEV(); const i = $('ev-q'); i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} };
 }
 
 /* ---------- model report card ----------
@@ -2232,7 +2413,7 @@ function renderTop() {
     return `<button type="button" class="lgb${k === LG ? ' on' : ''}" data-l="${k}" aria-pressed="${k === LG}"><b>${l}</b><span class="lr">${rec(b)}<i> &middot; </i><span class="${ucls(b.units)}">${un(b.units)}</span></span></button>`;
   }).join('');
   document.querySelectorAll('.vw button').forEach(b => { b.classList.toggle('on', b.dataset.v === VIEW); b.setAttribute('aria-pressed', b.dataset.v === VIEW); });
-  $('hd').textContent = `${IDX[LG].season_label} · ${VIEW === 'player' ? 'player page' : VIEW === 'slate' ? 'every game simulated thousands of times' : VIEW === 'parlays' ? 'paper parlays · learning only' : VIEW === 'build' ? 'slip builder · paper only' : VIEW === 'report' ? 'model report card' : 'every pick, graded'}`;
+  $('hd').textContent = `${IDX[LG].season_label} · ${VIEW === 'player' ? 'player page' : VIEW === 'slate' ? 'every game simulated thousands of times' : VIEW === 'parlays' ? 'paper parlays · learning only' : VIEW === 'build' ? 'slip builder · paper only' : VIEW === 'ev' ? '+EV board · five books · paper record' : VIEW === 'report' ? 'model report card' : 'every pick, graded'}`;
   renderSeason();
   renderKpis();
 }
@@ -2247,7 +2428,7 @@ function pickSum(s) {
   return t;
 }
 function renderSeason() {
-  if (VIEW === 'parlays' || VIEW === 'build' || !IDX[LG]) return;
+  if (VIEW === 'parlays' || VIEW === 'build' || VIEW === 'ev' || !IDX[LG]) return;
   const s = IDX[LG].season, t = pickSum(s), roi = t.roi != null ? `${t.roi > 0 ? '+' : ''}${t.roi}% ROI` : '';
   const head = st(KK === 'bet' ? 'Season bets' : KK === 'lean' ? 'Season leans' : 'Season picks', rec(t), KK === 'bet' ? IDX[LG].season_label : KK === 'lean' ? 'tracked, not staked' : 'bets + leans')
     + st('Units', un(t.units), roi + (KK === 'bet' ? '' : ' · leans at 1u'), ucls(t.units));
@@ -2319,7 +2500,7 @@ addEventListener('resize', () => document.querySelectorAll('.srow').forEach(srow
 
 async function go() {
   writeHash(); renderTop(); boardNote();
-  try { await (VIEW === 'slate' ? renderSlate() : VIEW === 'parlays' ? renderParlays() : VIEW === 'build' ? renderBuild() : VIEW === 'report' ? renderReport() : VIEW === 'player' ? renderPlayer() : renderLedger()); writeHash(); }
+  try { await (VIEW === 'slate' ? renderSlate() : VIEW === 'parlays' ? renderParlays() : VIEW === 'build' ? renderBuild() : VIEW === 'ev' ? renderEV() : VIEW === 'report' ? renderReport() : VIEW === 'player' ? renderPlayer() : renderLedger()); writeHash(); }
   catch (e) { $('view').innerHTML = '<div class="empty">This couldn’t load. Refresh to try again.</div>'; }
 }
 $('leagues').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LG) return; LG = b.dataset.l; NID = null; FOCUS = null; if (VIEW === 'player') VIEW = 'ledger'; go(); });
