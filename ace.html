@@ -410,6 +410,20 @@ function pickRow(p, open) {
     <div class="why" id="${id}" ${open ? '' : 'hidden'}>${why(p)}</div></div>`;
 }
 
+/* Dry spell note (Dec 10, Dylan asked why NFL stopped at Nov 15): a league whose last 2+ priced slates all logged 0 picks
+   says so, with the trust weight that keeps anything from clearing the bar. Built from ace.json slates (k, picks). */
+function drySpell(lg) {
+  const ss = SLATES.filter(x => x.lg === lg && x.flag === 'live' && x.k != null).sort((a, b) => a.id.localeCompare(b.id));
+  let i = ss.length; while (i > 0 && !ss[i - 1].picks) i--;
+  const dry = ss.slice(i); if (dry.length < 2) return '';
+  const k = dry[dry.length - 1].k, lastPick = i > 0 ? ss[i - 1] : null, need = k > 0 ? Math.round(7 / k) : null;
+  const L = lg.toUpperCase();
+  return `<div class="why" style="grid-column:auto;margin:4px 8px 8px"><b>No ${L} picks ${lastPick ? 'since ' + dlab(lastPick.id) : 'yet'}.</b> `
+    + `Ace has checked ${dry.length} ${L} slates since${lastPick ? '' : ' it started'} and nothing cleared the bar. Its trust in the ${L} sim (k) is now ${k.toFixed(2)}`
+    + `${lastPick && lastPick.k != null ? `, down from ${lastPick.k.toFixed(2)}` : ''}, because the sim's disagreements with the books have lost lately. `
+    + `${need ? `At that trust a prop needs the sim about ${need} points above the market to reach Ace's 7-point edge, and none has. ` : ''}`
+    + `Ace passes rather than forcing picks; it starts again on its own if the sim's record earns the trust back. The record below is frozen until then.</div>`;
+}
 function renderOpen() {
   const now = todayET();
   let ps = ALL.filter(p => (LG === 'all' || p.lg === LG) && p.result == null);
@@ -439,7 +453,9 @@ function renderOpen() {
   const quiet = SLATES.filter(s => (LG === 'all' || s.lg === LG) && s.id >= now && !s.picks && s.k != null);
   pend.sort((a, b) => a.start.localeCompare(b.start) || b.ev - a.ev);
   const pendBox = pend.length ? `<div class="why" style="grid-column:auto;margin:4px 8px 8px"><b>Pending: don't play these yet.</b> The pre-game injury check confirms each one at the current price (and you get the final list by email) or pulls it if late news or a line move broke it. Pending picks aren't in the record.</div>` + pend.map(p => pickRow(p)).join('') : '';
-  $('tn').innerHTML = pendBox + (ps.length ? lastHead + ps.map(p => pickRow(p)).join('')
+  const dryBox = (LG === 'all' ? ['nba', 'nfl'] : [LG]).map(drySpell).join('');
+  if (LG !== 'all' && dryBox && title.startsWith('Latest slate')) $('tn-t').textContent = title.replace('Latest slate', 'Last picks');
+  $('tn').innerHTML = pendBox + dryBox + (ps.length ? lastHead + ps.map(p => pickRow(p)).join('')
     : (pend.length ? '' : `<div class="empty">${quiet.length ? 'No pick cleared the bar tonight. Ace passes rather than forcing one.' : 'No picks yet.'}</div>`));
 }
 
