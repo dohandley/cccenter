@@ -522,7 +522,7 @@ window.clr=()=>{if(!confirm('Clear ALL data (NBA + MLB + NFL)?'))return;S.days={
 // dashboard self-updates on load. Manual import (above) still works as a
 // fallback and for SimpleOdds/blended files. localStorage keeps the last
 // good data, so the board still renders if you're offline.
-const GH_BASE='https://raw.githubusercontent.com/dohandley/cccenter/main';
+const GH_BASE='';  // same site, behind the password; the GitHub repo may be private
 const LIVE_SOURCES=[
   `${GH_BASE}/picks_log_mlb.json`,           // MLB — archived pipeline (no longer updated)
   `${GH_BASE}/picks_log_nfl.json`,           // NFL — archived pipeline (no longer updated)
