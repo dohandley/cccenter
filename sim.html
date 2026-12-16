@@ -554,6 +554,8 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><span class="pill p-cold">❄ Cold</span>: 15+ graded and &minus;9% or worse, adjusted the same way. Every ungraded bet also shows its bet type's record, tagged or not.</li>
       <li><b>Watch list</b> leans: a lean category (the reason it wasn't bet) that is up units over 30+ graded picks. <span class="pill p-hot">★ Top group</span> marks a stat group inside it with 15+ graded and +9% ROI, adjusted the same way.</li>
       <li><b>Shop</b> under a bet or lean: another of the books in the feed has a better price at the same line, or a better number (a lower line for an over, a higher one for an under). The edge and the graded result still use the listed price, which comes from the book with the lowest vig at the line most books post.</li>
+      <li><b>Close</b> under a graded pick (since Dec 16, 2026): the line and price when it was priced, then where the line closed when the game started, and the fair (no-vig) chance of the pick at the close next to the chance our price implied. When the fair chance at the close is higher than what we paid, we beat the close. Doing that over many picks is the best sign of a real edge; about 2&ndash;3 points short is what the books' cut costs. A closing price that looks better can still mean the market moved against the pick.</li>
+      <li><b>Without &hellip; (out)</b> under a chart (since Dec 16, 2026): when a teammate is out, how the player did this season in games that teammate missed, next to games he played. Green or red says whether that average clears the line for the pick's side. It's context: the books know too, and the sim doesn't fully boost a player's role when a star sits, so a big gap is a reason to doubt the projection.</li>
       <li>Tags are recalculated after every grading and show only on picks that haven't been graded. They describe the record so far, not a prediction.</li>
     </ul>
 
@@ -864,7 +866,7 @@ const htBtn = (g, p, span) => {
 const SLH = {};
 function slateCharts(view) {
   if (view._slh) return; view._slh = 1;          // the view element is reused across renders: wire it once
-  const draw = c => { const o = SLH[c.dataset.ck]; c.innerHTML = histChart(o.key, o.xs, o.side, c.dataset.ck, o.H, o.D); };
+  const draw = c => { const o = SLH[c.dataset.ck]; c.innerHTML = histChart(o.key, o.xs, o.side, c.dataset.ck, o.H, o.D, o.W); };
   view.addEventListener('click', e => {
     const hs_ = e.target.closest('[data-hsel]');
     if (hs_ && !hs_.dataset.ht) {
@@ -886,7 +888,7 @@ function slateCharts(view) {
       if (nx && nx.dataset && nx.dataset.ckw === ck) { nx.remove(); t.innerHTML = '&#9656; L5/L10/L15'; return; }
       const nk = nightKey(gid);       // games before that night (NFL: that week): the night file's hist
       (NIGHT[nk] ? Promise.resolve(NIGHT[nk]) : getJSON(`sim/${nk}.json`).then(d => (NIGHT[nk] = d))).then(d => {
-      SLH[ck] = {key, xs: [{stat, line: +line}], side, H: d.hist || {}, D: d.dvp || {}};
+      SLH[ck] = {key, xs: [{stat, line: +line}], side, H: d.hist || {}, D: d.dvp || {}, W: d.splits || {}};
       let w;
       if (tr) { w = document.createElement('tr'); w.innerHTML = `<td colspan="${tr.children.length}"><div class="slh" data-ck="${esc(ck)}"></div></td>`; }
       else { w = document.createElement('div'); w.innerHTML = `<div class="slh" data-ck="${esc(ck)}"></div>`; }
@@ -912,7 +914,7 @@ function pickCard(g, p) {
   const cmp = `<div class="pk-c" role="button" tabindex="0" aria-expanded="false"><span class="pk-cs"><b>${esc(p.selection)}</b><span class="sub">${odds(p.price)} ${esc(p.book)} &middot; model ${pct(p.model_p)} vs mkt ${pct(p.book_p)}${p.result && p.actual != null && p.market === 'prop' ? ` &middot; finished ${fv(p)}` : ''}</span></span><span class="pk-ct">${tail}<span class="chev" aria-hidden="true">&#9662;</span></span></div>`;
   return `<div class="pick">${cmp}<div class="pk-h"><span class="pk-s">${selH(p)}${ruledOut(g, p) ? ' ' + OUTPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${movedAgainst(p) ? ' ' + MOVEDPILL : ''}${isGap(p) ? ' ' + GAPPILL : ''}</span><span class="pk-p">${odds(p.price)} &middot; <b>${esc(p.book)}</b></span></div>
     ${p.why ? `<div class="why">${esc(p.why)}</div>` : ''}
-    <div class="meters">${meter('Model', p.model_p, p.breakeven)}${meter('Stress test', p.stress_p, p.breakeven)}${meter('Market, no-vig', p.book_p, null, true)}</div>${betForm(p)}${ruledOut(g, p) ? '' : shopLine(p) + nowLine(p)}${htBtn(g, p) ? `<div class="ht-w">${htBtn(g, p)}</div>` : ''}${res}${p.player && p.market === 'prop' ? `<a class="pl-more" href="${plHref(p.player)}">Every pick on ${esc(p.player)} &rarr;</a>` : ''}</div>`;
+    <div class="meters">${meter('Model', p.model_p, p.breakeven)}${meter('Stress test', p.stress_p, p.breakeven)}${meter('Market, no-vig', p.book_p, null, true)}</div>${betForm(p)}${ruledOut(g, p) ? '' : shopLine(p) + nowLine(p)}${closeLine(p)}${htBtn(g, p) ? `<div class="ht-w">${htBtn(g, p)}</div>` : ''}${res}${p.player && p.market === 'prop' ? `<a class="pl-more" href="${plHref(p.player)}">Every pick on ${esc(p.player)} &rarr;</a>` : ''}</div>`;
 }
 /* price shopping from the odds pull: a better price at the same line, or a better number, at another book. Display only:
    the edge and the graded result use the listed price. */
@@ -926,6 +928,20 @@ function movedAgainst(p) {
   return l1 !== l0 && (over ? l1 > l0 : l1 < l0);
 }
 const MOVEDPILL = '<span class="pill p-cold" title="By the pre-game check the line had moved against this pick, so the posted number may be gone. Graded at the posted price.">Worse number now</span>';
+/* The close (Dec 16, after PropFinder's opening/closing lines): what the line and price were when the game started,
+   and CLV, our price against the fair closing chance (close_clv.py; under 0 is about the vig, above 0 beat the close).
+   Props and totals only; shows once grading has the close. */
+function closeLine(p, small) {
+  if (p.clv_pp == null || !['prop', 'total'].includes(p.market)) return '';
+  const over = / Over /.test(' ' + p.selection + ' ') || /^Over /.test(p.selection), s = over ? 'o' : 'u';
+  const cl = p.close_line != null ? p.close_line : p.line, moved = cl !== p.line;
+  const cp = p.close_price != null && !moved ? ` ${odds(p.close_price)}` : '';
+  // CLV compares the chance our price implied with the fair (no-vig) chance at the close, so a "better" closing price can
+  // still mean the market moved against us (Dec 16: u9.5 -110 -> -105 is the under getting less likely).
+  const v = p.clv_pp, paid = p.price < 0 ? -p.price / (-p.price + 100) : 100 / (p.price + 100), fairc = paid + v / 100;
+  const tag = v > 0 ? `beat the close: fair chance ${pct(fairc)} vs ${pct(paid)} we paid` : `fair chance at the close ${pct(fairc)} vs ${pct(paid)} we paid`;
+  return `<div class="shop now${small ? ' sm' : ''}"><span class="st-l" style="margin:0">Close</span> ${s}${esc(p.line)} ${odds(p.price)} &rarr; <b>${s}${esc(cl)}${cp}</b> &middot; <span class="${v > 0 ? 'pos' : 'dim'}">${tag}</span></div>`;
+}
 function nowLine(p, small) {
   if (p.result || !p.now || !p.now.m) return '';
   const mm = /^(\S+) o([+-]?\d+)\/u([+-]?\d+) (.+)$/.exec(p.now.m); if (!mm) return '';
@@ -948,7 +964,7 @@ function shopLine(p, small) {
 }
 function leanTable(ls, g) {
   if (!ls.length) return '';
-  const row = p => { const out = ruledOut(g, p), lf = out ? null : leanForm(p); return `<tr><td class="w"><span class="ln-s">${lf && lf.top || !out && isGap(p) ? '<b>' + selH(p) + '</b>' : selH(p)}</span>${out ? ' ' + OUTPILL : ''}${!out && isGap(p) ? ' ' + GAPPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${p.actual != null && p.market === 'prop' ? `<span class="sub">finished ${fv(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}<span class="sub">${esc(p.reason || '')}</span><span class="sub mo">model ${pct(p.model_p)} &middot; mkt ${pct(p.book_p)}</span>${lf ? lf.html : ''}${out ? '' : shopLine(p, true)}${htBtn(g, p) ? `<span class="sub">${htBtn(g, p)}</span>` : ''}</td>
+  const row = p => { const out = ruledOut(g, p), lf = out ? null : leanForm(p); return `<tr><td class="w"><span class="ln-s">${lf && lf.top || !out && isGap(p) ? '<b>' + selH(p) + '</b>' : selH(p)}</span>${out ? ' ' + OUTPILL : ''}${!out && isGap(p) ? ' ' + GAPPILL : ''}${p.role ? ' <span class="pill p-cold" title="The sim projects more than 1.33x the line on this over: it may be giving the player a bigger role than the books do.">Role?</span>' : ''}${p.wind ? ' <span class="pill p-cold" title="Windy forecast for this game. The sim plays every game in calm weather, so passing and total overs run high.">Wind</span>' : ''}${p.hold ? ' <span class="pill p-open" title="The books price a teammate the sim had no role for when this was priced, so this team\'s projections are inflated. Wait.">Hold</span>' : ''}${p.actual != null && p.market === 'prop' ? `<span class="sub">finished ${fv(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}<span class="sub">${esc(p.reason || '')}</span><span class="sub mo">model ${pct(p.model_p)} &middot; mkt ${pct(p.book_p)}</span>${lf ? lf.html : ''}${out ? '' : shopLine(p, true)}${closeLine(p, true)}${htBtn(g, p) ? `<span class="sub">${htBtn(g, p)}</span>` : ''}</td>
     <td class="r">${odds(p.price)}<span class="sub bk">${esc(p.book)}</span></td><td class="r hm">${pct(p.model_p)}<span class="sub">mkt ${pct(p.book_p)}</span></td>
     <td class="r">${p.result ? `<span class="pill p-${esc(p.result)}">${esc(p.result)}</span><span class="sub u ${ucls(p.units)}">${un(p.units)}</span>` : out ? '<span class="pill p-void">void</span>' : '<span class="pill p-open">pending</span>'}</td></tr>`; };
   /* Nov 9 (Dylan): leans collapse by default; ★ Top group leans stay out in the open */
@@ -1237,7 +1253,7 @@ function spots(gs, unit) {
   const row = ({g, p, st}, inGroup) => `<button type="button" class="sp-r" data-g="${esc(g.game_id)}"><b>${esc(p.selection)}</b><span class="pr">${odds(p.price)}</span>
     <span class="sub">${esc(g.away)} @ ${esc(g.home)} &middot; <span class="bk">${esc(p.book)}</span>${p.result ? ` &middot; <span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>` : ''}</span>
     ${p.actual != null ? `<span class="sub fin">${finishLine(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}
-    ${inGroup === true ? '' : `<span class="sub">${esc(st.label)} ${frec(st.t)}${fstat(st.t) ? ' &middot; ' + fstat(st.t) : ''}</span>`}${shopLine(p, true)}${nowLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
+    ${inGroup === true ? '' : `<span class="sub">${esc(st.label)} ${frec(st.t)}${fstat(st.t) ? ' &middot; ' + fstat(st.t) : ''}</span>`}${shopLine(p, true)}${nowLine(p, true)}${closeLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
   const ace = acePicks(gs), ar = ACEJ[LG] && ACEJ[LG].record && ACEJ[LG].record.live;
   // Big gaps (NBA): Ace's own picks aren't repeated; weak stat groups go last; biggest gap first
   const aceIds = new Set(ace.filter(x => x.result !== 'pulled').map(x => x.game_id + '|' + x.selection)), fg = (FORM[LG] || {}).gap || {};
@@ -1247,7 +1263,7 @@ function spots(gs, unit) {
     <span class="sub">${esc(g.away)} @ ${esc(g.home)} &middot; <span class="bk">${esc(p.book)}</span> &middot; ${p.kind === 'bet' ? 'bet' : 'lean'}${p.result ? ` &middot; <span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>` : ''}</span>
     ${p.actual != null ? `<span class="sub fin">${finishLine(p)}${played(g, p) ? ' &middot; ' + played(g, p) : ''}</span>` : ''}
     <span class="sub">Sim ${pct(p.model_p)} vs market ${pct(p.book_p)} &middot; <b class="pos">+${Math.round(gapOf(p) * 100)} pts</b></span>
-    <span class="sub">${esc(gapLabel(p))} ${t ? fboth(t) : '&middot; first graded pick pending'}${gapWeak(t) ? ' &middot; <span class="neg">weak group</span>' : ''}</span>${minNote(p)}${shopLine(p, true)}${nowLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
+    <span class="sub">${esc(gapLabel(p))} ${t ? fboth(t) : '&middot; first graded pick pending'}${gapWeak(t) ? ' &middot; <span class="neg">weak group</span>' : ''}</span>${minNote(p)}${shopLine(p, true)}${nowLine(p, true)}${closeLine(p, true)}${htBtn(g, p, true) ? `<span class="sub">${htBtn(g, p, true)}</span>` : ''}</button>`;
   const bd = big.filter(x => ['win', 'loss', 'push', 'void'].includes(x.p.result));
   const bigRc = bd.length ? (() => { const t = {w: 0, l: 0, p: 0}; let u = 0; for (const {p} of bd) { if (p.result === 'win') t.w++; else if (p.result === 'loss') t.l++; else t.p++; u += p.units || 0; }
     return `<div class="sp-n">Big gaps ${unit === 'Week' ? 'this week' : 'on this night'} went <b>${rec(t)}</b>, <b class="u ${ucls(u)}">${un(Math.round(u * 100) / 100)}</b> (1u each).</div>`; })() : '';
@@ -1992,12 +2008,28 @@ function dvpLine(D, st, sd) {
   const lg = x => ` <span class="dim">(league ${x})</span>`, two = p48 != null && p48 !== avg;
   return `<div class="bm-dv">vs <b>${esc(D.o)}</b>: ${pw} average <b>${avg}</b> ${sw}${lg(la)}${two ? ` &middot; ${p48} ${D.u ? esc(D.u) : 'per 48 min'}${la48 != null ? lg(la48) : ''}` : ''} &middot; <span class="${good ? 'pos' : bad ? 'neg' : ''}">${rank}${tip}</span> <span class="dim">&middot; ${n} ${pw.replace(/s$/, '')} game${n === 1 ? '' : 's'}, ${D.f ? esc(D.f) : '20+ min'}</span></div>`;
 }
-function histChart(key, xs, side, ck, HH, DD) {
+/* With / without a teammate who is out (Dec 16, after PropFinder's injury splits): this season's games the teammate
+   missed vs games he played, from the night file's (or builder's) splits. Context only; the sim doesn't boost a
+   teammate's role when a star sits, so a big gap here is a reason to doubt the projection. */
+const SPLITC = {pra: ['pts', 'reb', 'ast'], pr: ['pts', 'reb'], pa: ['pts', 'ast'], ra: ['reb', 'ast']};
+function splitLine(W, st, sd, line) {
+  if (!W || !W.length) return '';
+  const val = a => SPLITC[st] ? SPLITC[st].reduce((t, k) => t + (a[k] || 0), 0) : a[st];
+  const sw = esc((STATW[st] || st).replace('Points', 'Pts').replace('Rebounds', 'Reb').replace('Assists', 'Ast').replace('Threes', '3PM'));
+  return W.map(([m, nwo, wo, nw, w]) => {
+    const a = val(wo), b = val(w); if (a == null || b == null) return '';
+    const side = x => sd === 'Over' ? x > line : x < line;
+    const mins = wo.min != null ? ` <span class="dim">(${Math.round(wo.min)} min vs ${Math.round(w.min)})</span>` : '';
+    return `<div class="bm-dv">Without <b>${esc(m)}</b> (out): <b class="${side(a) ? 'pos' : 'neg'}">${(+a).toFixed(1)}</b> ${sw} in ${nwo} game${nwo === 1 ? '' : 's'}${mins} &middot; with him ${(+b).toFixed(1)} in ${nw}</div>`;
+  }).join('');
+}
+function histChart(key, xs, side, ck, HH, DD, WW) {
   // Recent games for one player: bars for the chosen stat, the line across, green = the chosen side cleared it.
   // ck keys the chart's own toggles (side, window, stat): the player in the leg list, or one leg on the slip.
   ck = ck || key;
   const H = (HH || (BLD.d && BLD.d.current && BLD.d.current.hist) || {})[key];
   const DV = (DD || (BLD.d && BLD.d.current && BLD.d.current.dvp) || {})[key];
+  const SPW = (WW || (BLD.d && BLD.d.current && BLD.d.current.splits) || {})[key];
   if (!H || !H.length) return `<div class="bm-h dim">No recent games on file.</div>`;
   const stats = [...new Set(xs.map(l => l.stat))].filter(st => HSTAT[st]);
   const st = stats.includes(BLD.hstat[ck]) ? BLD.hstat[ck] : stats[0];
@@ -2015,7 +2047,7 @@ function histChart(key, xs, side, ck, HH, DD) {
   const tg = (attr, v, label, on) => `<button type="button" class="fb${on ? ' on' : ''}" data-hk="${esc(ck)}" ${attr}="${esc(v)}" aria-pressed="${!!on}">${label}</button>`;
   return `<div class="bm-h">${stats.length < 2 ? '' : `<div class="bm-hc">${stats.map(x => tg('data-hs', x, esc(short(x)), x === st)).join('')}</div>`}
     <div class="bm-hc"><span class="bm-seg">${['Over', 'Under'].map(x => tg('data-hside', x, x, x === sd)).join('')}</span><span class="bm-seg">${[5, 10, 15].map(x => tg('data-hn', x, 'L' + x, x === n)).join('')}</span></div>
-    <div class="bm-hr"><b>${sd} ${line} ${esc(short(st))}</b> &middot; L${n} <b>${hits}/${games.length}</b>${games.length < n ? ` <span class="dim">(only ${games.length} games)</span>` : ''}${prior}</div>${dvpLine(DV, st, sd)}
+    <div class="bm-hr"><b>${sd} ${line} ${esc(short(st))}</b> &middot; L${n} <b>${hits}/${games.length}</b>${games.length < n ? ` <span class="dim">(only ${games.length} games)</span>` : ''}${prior}</div>${dvpLine(DV, st, sd)}${splitLine(SPW, st, sd, line)}
     <div class="bm-bars" style="--ln:${line / max * 100}%">${yAxis(max, line)}${bars}</div>
     <div class="bm-gd">${pf ? `Outline = ${pf[1]} (the chance he had); filled = made. ` : ''}Tap ${matchMedia('(hover:hover)').matches ? 'or hover ' : ''}a bar for that game's full line.</div>
     <div class="cnote">Recent form${DV ? ' and the matchup are' : ' is'} context: the books price ${DV ? 'them' : 'it'} in${DV ? ' and the sim already adjusts for each team\'s defense' : ''}, so ${DV ? 'they don\'t' : 'it doesn\'t'} change our chance.${DV ? (DV.u ? ' Matchup: the average is one player at the position (QB / RB / WR / TE) who played a real share of the offense\'s snaps that game (QBs and WRs 50%+, TEs 40%+, RBs 30%+), catches or not; the rank is the whole position\'s total per game.' : ' Matchup: the average is one player at the position (ESPN\'s guard / forward / center) with 20+ minutes; the rank is per 48 minutes the position played, every minute counted.') : ''}</div></div>`;
