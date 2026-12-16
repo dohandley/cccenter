@@ -341,6 +341,7 @@ details.sp-g>.sp-l{padding:0 8px 8px}
 .ev-g{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.ev-g{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}#ev-d{position:sticky;top:120px}}
 .ev-ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ev-ch .fb{padding:7px 11px}
 @media(max-width:768px){.ev-ch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}.ev-ch::-webkit-scrollbar{display:none}.ev-x b{font-size:16px}.ev-pn{font-size:19px}}
+.ev-vw{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ev-vw .fb{padding:11px 12px;font-size:14px;font-weight:800}.ev-vw .fb span{display:block;font-size:11.5px;font-weight:500;opacity:.75;margin-top:2px}
 .ev-q{width:100%;box-sizing:border-box;font-size:14px;padding:11px 12px}
 .ev-list{display:grid;gap:8px}
 .ev-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 12px;padding:11px 12px;border:1px solid var(--border);border-radius:9px;background:var(--surface-2);cursor:pointer;text-align:left;font:inherit;color:var(--text);width:100%}
@@ -575,6 +576,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     <h3>+EV board (signed in only)</h3>
     <p>The <b>+EV</b> tab (NBA, since Dec 8, 2026) lists every main-line prop where one book pays more than the market's <b>fair price</b>: every book's price with its cut taken out, averaged. <b>+3% vs fair</b> means a $100 bet at that book is worth about $3 more than fair. It runs on the same five books the sim uses (DraftKings, FanDuel, BetMGM, Caesars, ESPN BET), at the 2:15 PM prices, so edges are small and few, and some are gone by tip.</p>
     <ul>
+      <li><b>Tonight</b> has the games still to tip plus tonight's tracked picks; <b>Past plays</b> has graded picks by night, with results and the record (since Dec 16, 2026).</li>
       <li>Under each price, <b>our chance</b> (the market pulled toward the sim, the same number Build uses) next to the chance the price needs. <b class="pos">✓ Sim agrees</b> when ours makes it +3% EV or better.</li>
       <li><b>My books</b> picks which books count for the best price; it stays in your browser.</li>
       <li>Tap a player for every market he has tonight: fair over, ours, the sim alone, the best over and under, and each book's prices. His <b>L5/L10/L15</b> chart (since Dec 16, 2026) opens on his best price; tap a market to switch it. The same hit counts sit on each board row, for that row's side. They're context and don't change our chance or which picks are tracked.</li>
@@ -2229,7 +2231,7 @@ async function renderBuild() {
 const OWNER = /(?:^|;\s*)cc_in=1/.test(document.cookie);
 if (OWNER) { document.getElementById('v-ev').hidden = false; document.getElementById('hp-ev').hidden = false; document.getElementById('hp-ev2').hidden = false; }
 const EVB = ['BetMGM', 'Caesars', 'DraftKings', 'ESPN BET', 'FanDuel'];
-const EV = {side: 'both', agree: 0, long: 0, stat: 'all', q: '', sel: null, open: {}, books: null, rn: 0};
+const EV = {side: 'both', agree: 0, long: 0, stat: 'all', q: '', sel: null, open: {}, books: null, rn: 0, view: 'now', nn: 8};
 try { const s = JSON.parse(localStorage.getItem('simev') || '{}'); if (Array.isArray(s.books) && s.books.length) EV.books = s.books; } catch (e) {}
 const evBooks = () => new Set(EV.books || EVB);
 const evSave = () => { try { localStorage.setItem('simev', JSON.stringify({books: EV.books})); } catch (e) {} };
@@ -2310,10 +2312,13 @@ function evDetail(legs, k) {
     ${shown.map(block).join('')}
     <div class="cnote">Fair = the market's no-vig chance (every book's price with its cut taken out, averaged). Ours = fair pulled toward the sim by k = ${BLD.d.current.k.toFixed(2)}. Sim = the sim alone, shown for reference: on its own it has been overconfident. % after a price = how much better it pays than fair.</div>`;
 }
-function evRecord(R) {
+/* Tonight / Past plays (Dec 16): a pick belongs to tonight's view while its slate is today's, or until it is graded. */
+const evToday = () => etDay(Date.now());
+const evIsNow = x => x.slate >= evToday() || x.result == null && x.slate === BLD.d.current.slate;
+function evRecord(R, now) {
   if (!R) return '';
-  const lr = R.live, bf = R.backfill, ps = R.picks || [];
-  const nights = [...new Set(ps.map(x => x.slate))].slice(0, 8);
+  const lr = R.live, bf = R.backfill, ps = (R.picks || []).filter(x => evIsNow(x) === !!now);
+  const all = [...new Set(ps.map(x => x.slate))], nights = now ? all : all.slice(0, EV.nn);
   const cl = v => `<b class="${ucls(v)}">${v > 0 ? '+' : v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)} pts</b>`;
   const cv = (lab, c) => c && c.n ? `${lab} ${c.beat} of ${c.n} beat the close, ${cl(c.avg)} on average` : '';
   const cls = [cv('live', lr.clv), cv('backfill', bf.clv)].filter(Boolean).join(' &middot; ');
@@ -2321,9 +2326,11 @@ function evRecord(R) {
   const row = x => `<div class="ev-pk"><span><b>${esc(x.player)}</b> ${sideH(x.side, x.line)} ${esc(STATW[x.stat] || x.stat)} <span class="dim">&middot; ${esc(x.matchup)}</span><span class="sub">${odds(x.price)} <span class="bk">${esc(x.book)}</span> &middot; +${(x.mev * 100).toFixed(1)}% vs fair &middot; ours ${pct(x.p)} (+${(x.ev * 100).toFixed(1)}%)${x.actual != null ? ` &middot; finished with <b class="${x.result === 'win' ? 'pos' : x.result === 'loss' ? 'neg' : ''}">${x.actual}</b>${x.min != null ? ` · ${x.min} min` : ''}` : x.result === 'void' ? ' &middot; did not play' : ''}${x.clv_pp != null ? ` &middot; ${cl(x.clv_pp)} vs the close` : x.line_move ? ` &middot; line moved ${Math.abs(x.line_move)} ${x.line_move > 0 ? 'our way' : 'against us'}` : ''}</span></span>
     <span class="ev-r">${res(x)}${x.units != null && x.result !== 'void' ? `<span class="u ${ucls(x.units)}">${un(x.units)}</span>` : ''}</span></div>`;
   const sum = (lab, t) => `${lab} <b>${t.w}–${t.l}${t.p ? '–' + t.p : ''}</b>, <b class="${ucls(t.units)}">${un(t.units)}</b>${t.w + t.l ? ` (${t.expected.toFixed(1)} wins expected)` : ''}`;
-  return `<div class="pan"><div class="pan-h"><span class="pan-t">Paper record: market and sim agree</span><span class="cnote">never bet &middot; 1u each at the 2:15 PM best price</span></div>
+  if (now) return !ps.length ? '' : `<div class="pan"><div class="pan-h"><span class="pan-t">Tracked picks for ${esc(shortDate(all[0] + 'T12:00:00-05:00'))} <span class="cnt">${ps.length}</span></span><span class="cnote">stay here after tip &middot; graded the next morning, then move to Past plays</span></div>${ps.map(row).join('')}</div>`;
+  return `<div class="pan"><div class="pan-h"><span class="pan-t">Past plays: market and sim agreed</span><span class="cnote">never bet &middot; 1u each at the 2:15 PM best price</span></div>
     <div class="lsum">${sum('Live from Dec 8', lr)}${lr.open ? ` &middot; ${lr.open} open` : ''}<br>${sum('Backfill Nov 9 – Dec 7', bf)}<br>${sum('Overs', R.overs)} &middot; ${sum('Unders', R.unders)}${cls ? `<br>Vs the close: ${cls}` : ''}</div>
     ${nights.map(n => `<div class="ev-nt">${esc(shortDate(n + 'T12:00:00-05:00'))}${n < R.live_from ? ' <span class="pill" style="border-style:dashed">backfill</span>' : ''}</div>${ps.filter(x => x.slate === n).map(row).join('')}`).join('')}
+    ${all.length > nights.length ? `<button type="button" class="tbtn" data-evmore style="margin:8px 0">Show older nights (${all.length - nights.length} more)</button>` : ''}
     <div class="cnote">The rule: a book pays more than the fair price (+EV vs fair) and our chance still makes it +${Math.round(R.min_ev * 100)}% EV at that price, best one per player a night, across all five books. Backfill nights were rebuilt from the legs saved at each night's pricing, after the fact, so the live record is the one to judge. Each pick is the 2:15 PM price; by tip some of these move. Closing prices are saved for every tracked pick from Dec 15; before that only for the few the ledger also had.</div></div>`;
 }
 async function renderEV() {
@@ -2345,18 +2352,30 @@ async function renderEV() {
     + st('Prices from', esc(clockET(c.built_at)), `${esc(shortDate(c.slate + 'T12:00:00-05:00'))} pricing run &middot; lines move after`)
     + st('My books', `${my.size} of 5`, 'the free feed');
   const ch = (g, v, l, on) => `<button type="button" class="fb${on ? ' on' : ''}" data-eg="${g}" data-ev2="${v}" aria-pressed="${!!on}">${l}</button>`;
-  $('view').innerHTML = `<div style="display:grid;gap:12px" id="ev-root">
+  const isNow = c.slate >= evToday(), day = esc(shortDate(c.slate + 'T12:00:00-05:00')), past = R ? (R.picks || []).filter(x => !evIsNow(x)).length : 0;
+  const vb = (v, l) => `<button type="button" class="fb${EV.view === v ? ' on' : ''}" data-evv="${v}" aria-pressed="${EV.view === v}">${l}</button>`;
+  const tabs = `<div class="ev-vw">${vb('now', `${isNow ? 'Tonight' : 'Latest board'} <span>${day} &middot; ${plus.length} +EV price${plus.length === 1 ? '' : 's'}</span>`)}${vb('past', `Past plays <span>${past} graded</span>`)}</div>`;
+  const tabEv = e => {
+    const v = e.target.closest('[data-evv]'); if (v) { EV.view = v.dataset.evv; EV.nn = 8; renderEV(); return true; }
+    if (e.target.closest('[data-evmore]')) { EV.nn += 15; const y = scrollY; renderEV(); scrollTo(0, y); return true; }
+    return false;
+  };
+  if (EV.view === 'past') {
+    $('view').innerHTML = `<div style="display:grid;gap:12px" id="ev-root">${tabs}${evRecord(R) || '<div class="empty">No past plays yet.</div>'}</div>`;
+    $('ev-root').onclick = tabEv; return;
+  }
+  $('view').innerHTML = `<div style="display:grid;gap:12px" id="ev-root">${tabs}
     <div class="pan"><input class="bm-q ev-q" id="ev-q" placeholder="Search a player, team or prop: hield points, rebounds, CHI" value="${esc(EV.q)}" aria-label="Search">
       <div class="ev-ch">${ch('side', 'both', 'Overs + unders', EV.side === 'both')}${ch('side', 'Over', 'Overs', EV.side === 'Over')}${ch('side', 'Under', 'Unders', EV.side === 'Under')}<span class="ndiv"></span>${ch('agree', 1, '✓ Sim agrees', EV.agree)}${ch('long', 1, 'Long shots (over +200)', EV.long)}</div>
       <div class="ev-ch">${Object.entries(EVST).map(([k, v]) => ch('stat', k, v, EV.stat === k)).join('')}</div>
       <div class="ev-ch"><span class="f-lab">My books</span>${EVB.map(b => ch('book', b, b, my.has(b))).join('')}</div>
       <div class="cnote"><b>+EV</b> means one book pays more than the market's fair price: every book's price with its cut taken out, averaged. +3% means a $100 bet there is worth $3 more than fair, on average. Under each price, our chance (the market pulled toward the sim) next to the chance the price needs; <b class="pos">✓</b> when it clears by 3%+. Five books only (our free feed), so edges are small and few; prices are from the ${esc(clockET(c.built_at))} run.</div></div>
     <div class="ev-g">
-      <div class="pan"><div class="pan-h"><span class="pan-t">Best +EV on the board <span class="cnt">${board.length} price${board.length === 1 ? '' : 's'}</span></span></div>
+      <div class="pan"><div class="pan-h"><span class="pan-t">${isNow ? 'Tonight' : day}: best +EV still to tip <span class="cnt">${board.length} price${board.length === 1 ? '' : 's'}</span></span></div>
         <div class="ev-list">${board.length ? board.map(evRow).join('') : `<div class="dim" style="font-size:12.5px">${plus.length ? 'Nothing matches these filters.' : 'No book is paying over the fair price on anything still to tip. With five books that happens.'}</div>`}</div></div>
       <div class="pan" id="ev-d">${evDetail(legs, EV.sel)}</div>
     </div>
-    ${evRecord(R)}</div>`;
+    ${evRecord(R, true)}</div>`;
   const ctl = e => {
     const b = e.target.closest('button[data-eg]'); if (!b) return false;
     const g = b.dataset.eg, v = b.dataset.ev2;
@@ -2366,7 +2385,7 @@ async function renderEV() {
   };
   slateCharts($('view'));                  // the chart's Over/Under and L5/L10/L15 buttons
   $('ev-root').onclick = e => {
-    if (ctl(e)) return;
+    if (tabEv(e) || ctl(e)) return;
     const r = e.target.closest('[data-ev]');
     if (r) { EV.sel = r.dataset.ev; const y = scrollY; renderEV(); scrollTo(0, y); if (matchMedia('(max-width:999px)').matches) $('ev-d').scrollIntoView({block: 'start', behavior: 'smooth'}); return; }
     const s = e.target.closest('[data-dst]'); if (s) { EV.stat = s.dataset.dst; const y = scrollY; renderEV(); scrollTo(0, y); return; }
