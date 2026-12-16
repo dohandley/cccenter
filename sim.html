@@ -348,6 +348,7 @@ details.sp-g>.sp-l{padding:0 8px 8px}
 .ev-row:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .ev-m{display:grid;gap:2px;min-width:0}.ev-n{font-weight:800;font-size:14px}.ev-n .pill{font-size:9px;padding:1px 6px;vertical-align:2px;margin-left:4px}
 .ev-s{font-size:13px}.ev-sd.o{color:var(--blue-text)}.ev-sd.u{color:var(--amber-text)}
+.ev-c{border:1px solid var(--border);border-radius:9px;padding:4px 12px 10px;min-width:0;overflow-x:auto}.ev-hl{font-size:11.5px;color:var(--text-3)}.ev-hl b{font-family:'JetBrains Mono',monospace;color:var(--text-2)}
 .ev-p{font-size:12.5px}.ev-p b{font-family:'JetBrains Mono',monospace;font-weight:700}
 .ev-x{display:grid;justify-items:end;align-content:center;text-align:right}.ev-x b{font:800 18px 'JetBrains Mono',monospace}.ev-x .dim{font-size:11px}
 .ev-w{grid-column:1/-1;font-size:12px;color:var(--text-3)}.ev-w .ok{color:var(--green-text);font-weight:600}
@@ -576,7 +577,7 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     <ul>
       <li>Under each price, <b>our chance</b> (the market pulled toward the sim, the same number Build uses) next to the chance the price needs. <b class="pos">✓ Sim agrees</b> when ours makes it +3% EV or better.</li>
       <li><b>My books</b> picks which books count for the best price; it stays in your browser.</li>
-      <li>Tap a player for every market he has tonight: fair over, ours, the sim alone, the best over and under, and each book's prices.</li>
+      <li>Tap a player for every market he has tonight: fair over, ours, the sim alone, the best over and under, and each book's prices. His <b>L5/L10/L15</b> chart (since Dec 16, 2026) opens on his best price; tap a market to switch it. The same hit counts sit on each board row, for that row's side. They're context and don't change our chance or which picks are tracked.</li>
       <li><span class="pill p-open">tracked</span> picks are the paper record: +EV vs fair and the sim agrees, best one per player a night, across all five books, 1u at the pricing price. Never bet. Nights before Dec 8 were rebuilt from the saved pricing-time legs.</li>
       <li><b>Vs the close:</b> the books' average fair chance at the last check before tip, minus the chance the price we took needs. Above 0 means the price was still better than fair at the close. Saved for tracked picks since Dec 15, 2026; earlier picks have it only when the ledger held the same prop. Left blank when no book still hangs our number.</li>
     </ul>
@@ -2260,12 +2261,26 @@ const evWhy = l => l.oev >= minEV()
   ? `<span class="ok">✓ Sim agrees: ${pct(l.p)} to hit, the price needs ${pct(l.be)}</span>`
   : l.oev > 0 ? `Sim barely agrees: ${pct(l.p)} to hit, the price needs ${pct(l.be)}`
   : `Sim's not convinced: ${pct(l.p)} to hit, the price needs ${pct(l.be)}`;
+/* L5/L10/L15 on the +EV tab (Dec 16): the same chart as Slate and Build, from builder.json's hist / dvp / splits. */
+const evHist = l => (HSTAT[l.stat] && ((BLD.d.current.hist || {})[l.team + '|' + l.player])) || [];
+function evHits(l) {                       // hit counts for the row's own side at its line; last season's games fill a short window
+  const v = evHist(l).map(HSTAT[l.stat] || (() => 0)); if (!v.length) return '';
+  const w = [5, 10, 15].filter((n, i, a) => !i || v.length > a[i - 1]);
+  return `<span class="ev-hl" title="How often his recent games cleared ${esc(l.side)} ${l.line}. Context only: the price already knows it.">${w.map(n => { const g = v.slice(0, n); return `L${n} <b>${g.filter(x => l.side === 'Over' ? x > l.line : x < l.line).length}/${g.length}</b>`; }).join(' &middot; ')}</span>`;
+}
+function evChart(mine, top, k) {           // the chosen market, or his best price's; opens on the side that pays better
+  const st = EV.stat !== 'all' ? EV.stat : (top || mine[0]).stat, xs = mine.filter(l => l.stat === st);
+  if (!xs.length || !HSTAT[st]) return '';
+  const l = xs.slice().sort((a, b) => b.mev - a.mev)[0], ck = 'ev:' + k + '|' + st, key = l.team + '|' + l.player;
+  SLH[ck] = {key, xs: [{stat: st, line: l.line}], side: l.side};
+  return `<div class="slh ev-c" data-ck="${esc(ck)}">${histChart(key, SLH[ck].xs, l.side, ck)}</div>`;
+}
 function evRow(l) {
   const k = l.game_id + '|' + l.player;
   return `<button type="button" class="ev-row${EV.sel === k ? ' on' : ''}" data-ev="${esc(k)}">
     <span class="ev-m"><span class="ev-n">${esc(l.player)}${l.trk ? ' <span class="pill p-open" title="On the paper record: market +EV and our chance +3% EV or better, best one per player">tracked</span>' : ''}</span>
       <span class="ev-s">${sideH(l.side, l.line)} ${esc(STATW[l.stat] || l.stat)} <span class="dim">&middot; ${esc(l.team)} ${esc(opp(l))} &middot; ${esc(clockET(l.start))}</span></span>
-      <span class="ev-p"><b>${odds(l.bp)}</b> <span class="bk">${esc(l.bk)}</span>${l.rest != null ? ` <span class="dim">&middot; the rest ${odds(l.rest)}</span>` : ''}</span></span>
+      <span class="ev-p"><b>${odds(l.bp)}</b> <span class="bk">${esc(l.bk)}</span>${l.rest != null ? ` <span class="dim">&middot; the rest ${odds(l.rest)}</span>` : ''}</span>${evHits(l)}</span>
     <span class="ev-x"><b class="pos">+${(l.mev * 100).toFixed(1)}%</b><span class="dim">vs fair price</span></span>
     <span class="ev-w">${evWhy(l)}</span></button>`;
 }
@@ -2291,6 +2306,7 @@ function evDetail(legs, k) {
     ${top ? `<div class="ev-best"><div class="ev-k">His best price</div><div>${sideH(top.side, top.line)} ${esc(STATW[top.stat] || top.stat)} &middot; <b class="mono">${odds(top.bp)}</b> <span class="bk">${esc(top.bk)}</span>${top.rest != null ? `, the rest ${odds(top.rest)}` : ''} &middot; <span class="ev-w">${evWhy(top)}</span></div><b class="pos ev-big">+${(top.mev * 100).toFixed(1)}%</b></div>`
       : `<div class="ev-best none"><div class="ev-k">No +EV price for him</div><div class="dim">Every book is at or under the fair price on his main lines.</div></div>`}
     <div class="ev-ch">${keys.length > 1 ? ['all', ...keys].map(s => `<button type="button" class="fb${EV.stat === s ? ' on' : ''}" data-dst="${s}">${EVST[s]}</button>`).join('') : ''}</div>
+    ${evChart(mine, top, k)}
     ${shown.map(block).join('')}
     <div class="cnote">Fair = the market's no-vig chance (every book's price with its cut taken out, averaged). Ours = fair pulled toward the sim by k = ${BLD.d.current.k.toFixed(2)}. Sim = the sim alone, shown for reference: on its own it has been overconfident. % after a price = how much better it pays than fair.</div>`;
 }
@@ -2348,6 +2364,7 @@ async function renderEV() {
     else if (g === 'book') { const s = evBooks(); if (s.has(v)) { if (s.size > 1) s.delete(v); } else s.add(v); EV.books = EVB.filter(x => s.has(x)); evSave(); }
     const y = scrollY; renderEV(); scrollTo(0, y); return true;
   };
+  slateCharts($('view'));                  // the chart's Over/Under and L5/L10/L15 buttons
   $('ev-root').onclick = e => {
     if (ctl(e)) return;
     const r = e.target.closest('[data-ev]');
