@@ -1,8 +1,12 @@
 {
  "league": "nfl",
  "season_label": "NFL 2026",
- "updated": "2026-12-16T17:12:48+00:00",
+ "updated": "2026-12-17T16:58:52+00:00",
  "nights": [
+  {
+   "id": "2026-w15",
+   "label": "Week 15"
+  },
   {
    "id": "2026-w14",
    "label": "Week 14"
