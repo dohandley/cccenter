@@ -1,8 +1,12 @@
 {
  "league": "nba",
  "season_label": "NBA 2026–27",
- "updated": "2026-12-26T14:40:15+00:00",
+ "updated": "2026-12-26T16:03:49+00:00",
  "nights": [
+  {
+   "id": "2026-12-26",
+   "label": "Sat, Dec 26"
+  },
   {
    "id": "2026-12-25",
    "label": "Fri, Dec 25"
