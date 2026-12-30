@@ -177,7 +177,7 @@ dialog.help::backdrop{background:rgba(10,12,16,.45)}
 .hp-h h2{margin:0;font-size:18px;font-weight:800;letter-spacing:-.02em}
 .hp-b{padding:6px 20px 22px;font-size:13.5px;line-height:1.55;color:var(--text-2)}
 .hp-b h3{margin:20px 0 6px;font-size:11px;font-family:'JetBrains Mono',monospace;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--text-4)}
-.hp-b p{margin:0 0 8px}.hp-b ul{margin:0 0 8px;padding-left:18px}.hp-b li{margin-bottom:5px}
+.hp-b p{margin:0 0 8px}.hp-b ul{margin:0 0 8px;padding-left:18px}.hp-b li{margin-bottom:5px}.hp-b li ul{margin:4px 0 0;padding-left:16px}.hp-b li li{margin-bottom:3px}
 .hp-b b{color:var(--text)}
 .hp-b .pill{vertical-align:1px}
 /* first-visit intro (Nov 19): four short steps, shown once per browser (localStorage simi), reopened from the help popup */
@@ -253,6 +253,14 @@ td.pk{font-weight:700;white-space:normal;min-width:180px}
 .sp-r .sub,.sp-r .shop{grid-column:1/-1}.sp-r .shop b{font-size:10.5px;font-weight:700;min-width:0}.sp-r .bk{color:var(--gold);font-weight:700}
 .sp-r .pill{font-size:9px;padding:1px 6px}
 .sp-n{font-size:11.5px;color:var(--text-3)}
+/* Dec 29: "Tonight's bets" (the plain answer at the top of a slate) and jargon tips */
+.tbets{background:var(--surface);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:10px}
+.tb-st{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 6px;font-size:11.5px;color:var(--text-2)}.tb-st .pill{font-size:9px;padding:1px 6px}
+.tb-why{font-size:11.5px;color:var(--text-2)}.tb-why b{font-size:11.5px}
+.tb-lean{border-top:1px solid var(--border);padding-top:10px}
+.jg{border-bottom:1px dotted currentColor;cursor:help;text-decoration:none}.jg:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#jgtip{position:fixed;z-index:1000;max-width:min(280px,calc(100vw - 24px));background:var(--surface);color:var(--text-2);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:8px 10px;font-size:12px;line-height:1.45;font-weight:500;text-transform:none;letter-spacing:0;font-family:Manrope,system-ui,sans-serif;pointer-events:none}
+#jgtip b{color:var(--text)}
 .sp-gs{display:grid;gap:6px}
 details.sp-g{border:1px solid var(--border);border-radius:8px;padding:0;background:var(--surface)}
 details.sp-g>summary{list-style:none;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding:8px 10px;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700}
@@ -505,21 +513,42 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     <h3>What this is</h3>
     <p>A public record of every pick from an NBA and NFL simulation model: what it liked, at what price, and how it turned out. Every pick is posted before the game and graded the next morning, wins and losses alike.</p>
 
+    <h3>Words used here</h3>
+    <ul>
+      <li><b>Bet</b>: a pick that passed every staking rule. <b>Lean</b>: a pick the sim liked that failed one; graded at 1u, never staked.</li>
+      <li><b>No-vig</b>: the market's win chance with the book's cut taken out. <b>Gap</b>: the sim's chance minus that, in points.</li>
+      <li><b>Unit (u)</b>: one standard stake. Type yours in <b>Unit $</b> to see dollars.</li>
+      <li><b>CLV</b> (closing-line value): did the market move toward the pick before the game? Above 0 = yes. Over many picks, the best sign of a real edge.</li>
+      <li><b>Trust weight</b>: the share of the model's disagreement with the market that would have made the best forecast. 0 = ignore the model, 1 = trust it fully.</li>
+      <li><b>k</b> (Build): the same idea for slips. Each leg's chance is the market's fair chance pulled toward the sim by k (0 = market only, 1 = sim only).</li>
+      <li>Dotted words have a short explanation: hover or tap them.</li>
+    </ul>
+
     <h3>How a game is simulated</h3>
     <ul>
-      <li>Each game is played out <b>4,000 times</b>, possession by possession in the NBA and snap by snap in the NFL, using that day's injury report and projected rotations.</li>
-      <li>From those runs come a projected score, a fair spread, a fair total, each team's win chance, and a range for every player's stats.</li>
-      <li>Those numbers are compared with the sportsbooks' prices. Where the sim and the market disagree by enough, that's a pick.</li>
-      <li>Each player's role comes from his recent games. A player coming back from missed games gets his share from the games he actually played, so a stretch on the sideline doesn't shrink his projection (NBA minutes since Nov 19, 2026; NFL targets and carries since Dec 10, 2026).</li>
+      <li>Each game is played out <b>4,000 times</b>: possession by possession (NBA), snap by snap (NFL).</li>
+      <li>It uses that day's injury report and projected rotations.</li>
+      <li>Out come a projected score, fair spread, fair total, each team's win chance and a range for every player's stats.</li>
+      <li>Those are compared with the sportsbooks' prices. A big enough disagreement is a pick.</li>
+      <li>A player's role comes from his recent games.</li>
+      <li>A player back from missed games gets his share from games he actually played, so time on the sideline doesn't shrink his projection (NBA minutes since Nov 19, 2026; NFL targets and carries since Dec 10, 2026).</li>
     </ul>
 
     <h3>Reading a game card</h3>
     <ul>
-      <li><b>Big numbers</b> are each team's average score across the sims. The arrow points to the team the sim favors, and the middle shows by how much and how often it wins.</li>
-      <li><b>Spread and Total</b> put the sim's number next to the market's, with the gap underneath. The sim's numbers here are medians, the line it lands over half the time, so they can differ slightly from the gap between the averages.</li>
-      <li><b>Out</b> lists players the sim treated as unavailable.</li>
-      <li><b>Updated for late news</b>: if an injury or lineup change comes in after a game is priced, the game is re-simmed before tip and the card shows the new projections, score and fair lines. Each pick keeps the win chances it was posted with.</li>
-      <li>Open <b>Projected box score</b> for each player's projected stats. Before the game, a stat with a prop shows the books' line under the projection (o/u; tap it for every book's price). Shaded cells are our picks: blue for overs, orange for unders, darker for a Bet and lighter for a Lean. An unshaded cell has no pick, even when the projection sits above or below the line. After the game, the actual number appears under each projection, green if it beat the projection and red if it fell short. Where there was a line, it stays under the actual, with a green &check; when the sim's side of it hit and a red &cross; when it missed.</li>
+      <li><b>Big numbers</b>: each team's average score across the sims. The arrow points to the team the sim favors; the middle shows by how much and how often it wins.</li>
+      <li><b>Spread and Total</b>: the sim's number next to the market's, gap underneath.</li>
+      <li>The sim's numbers there are medians (the line it lands over half the time), so they can differ slightly from the gap between the averages.</li>
+      <li><b>Out</b>: players the sim treated as unavailable.</li>
+      <li><b>Updated for late news</b>: late injury or lineup news before tip gets the game re-simmed, with new projections, score and fair lines. Each pick keeps the win chances it was posted with.</li>
+      <li><b>Projected box score</b>: each player's projected stats.
+        <ul>
+          <li>Before the game, a stat with a prop shows the books' line under it (o/u; tap for every book's price).</li>
+          <li>Shaded cells are our picks: blue = over, orange = under; darker = Bet, lighter = Lean.</li>
+          <li>Unshaded = no pick, even when the projection is above or below the line.</li>
+          <li>After the game the actual shows under each projection: green if it beat the projection, red if short.</li>
+          <li>Where there was a line, it stays under the actual: green &check; if the sim's side hit, red &cross; if it missed.</li>
+        </ul></li>
     </ul>
 
     <h3>Bets</h3>
@@ -529,10 +558,23 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li>clear breakeven at the posted price by a wide margin, and</li>
       <li>still clear breakeven in the <b>stress test</b>, which reruns the game with every team and player edge cut in half.</li>
     </ul>
-    <p>One prop per player and at most five per game; points + assists unders are never staked. Some nights have no bet. Why: through Dec 6 the smaller edges (7&ndash;20 points, the old bets) lost in every week after mid-November, while the 30+ point gaps won before and after it. The change is reviewed again on Dec 28.</p>
-    <p><b>NFL:</b> staking is <b>paused since Dec 8, 2026</b>. Every pick is still priced and posted as a lean (reason "staking paused") and graded at 1 unit, so the record keeps building. Before that, NFL bets were totals and props that beat the market by 6 points on a total or 7 on a prop (up to 20), cleared breakeven and passed the stress test.</p>
-    <p><b>Before Dec 8</b> both leagues used that 7-to-20-point rule at 1 unit a bet, with totals included; those bets keep their results.</p>
-    <p>Each bet shows three meters. <b>Model</b> and <b>Stress test</b> are the sim's win chance for the pick, and the dark tick is breakeven at the price. <b>Market, no-vig</b> is the book's own view with its margin removed. The book and price shown are the best number available when the game was priced.</p>
+    <ul>
+      <li>One prop per player, at most five per game. Points + assists unders are never staked.</li>
+      <li>Some nights have no bet.</li>
+      <li>Why this rule: through Dec 6 the smaller edges (7&ndash;20 points, the old bets) lost every week after mid-November, while 30+ point gaps won before and after. The change is reviewed again on Dec 28.</li>
+    </ul>
+    <p><b>NFL:</b> staking is <b>paused since Dec 8, 2026</b>.</p>
+    <ul>
+      <li>Every pick is still priced and posted as a lean (reason "staking paused") and graded at 1 unit, so the record keeps building.</li>
+      <li>Before that, NFL bets were totals and props that beat the market by 6 points on a total or 7 on a prop (up to 20), cleared breakeven and passed the stress test.</li>
+    </ul>
+    <p><b>Before Dec 8</b> both leagues used that 7-to-20-point rule at 1 unit a bet, totals included; those bets keep their results.</p>
+    <p>Each bet shows three meters:</p>
+    <ul>
+      <li><b>Model</b> and <b>Stress test</b>: the sim's win chance for the pick. The dark tick is breakeven at the price.</li>
+      <li><b>Market, no-vig</b>: the book's own view with its margin removed.</li>
+      <li>The book and price shown are the best number available when the game was priced.</li>
+    </ul>
 
     <h3>Leans</h3>
     <p>Leans are edges that didn't qualify as bets. They are graded as if 1 unit had been bet, so you can see whether they would have paid. The reason is listed with each one:</p>
@@ -541,32 +583,63 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
       <li><b>Under 30-pt gap</b> (NBA, since Dec 8): a 7&ndash;30 point edge, which is no longer bet. <b>Market not staked</b>: an NBA total that would have qualified.</li>
       <li><b>Stat group not staked</b> (NBA): a points + assists under with a 30+ point gap; that group lost inside the big gaps.</li>
       <li><b>Staking paused</b> (NFL, since Dec 8): would have been a bet under the old rule.</li>
-      <li><b>Over 20-pt cap</b> (before Dec 8, and still for the NFL): a gap that large was treated as more likely a model error than a real edge. In the NBA those turned out to be the model's best picks, which is why they became the bets.</li>
+      <li><b>Over 20-pt cap</b> (before Dec 8, and still for the NFL): a gap that large was treated as more likely a model error than a real edge.
+        <ul><li>In the NBA those turned out to be the model's best picks, which is why they became the bets.</li></ul></li>
       <li><b>Failed stress test</b> or <b>too little over breakeven</b>.</li>
       <li><b>Prop limit reached:</b> at most one prop per player, and five per game in the NBA (three in the NFL).</li>
     </ul>
 
     <h3>Tags</h3>
     <ul>
-      <li><span class="pill p-open">Hold</span> on an NFL pick: when it was priced, the books posted props for a teammate the sim had no role for, so that team's projections were inflated. Wait on it. Hold and Role? picks never get a star.</li>
-      <li><span class="pill p-cold">Role?</span> on an NFL over: the sim projects more than 1.33&times; the line, which often means it gives the player a bigger role than the books do. It is still a pick; check his workload first.</li>
-      <li><span class="pill p-cold">Wind</span> on an NFL over (the total, or a passing / receiving prop): the forecast at kickoff has sustained wind of 15+ mph or gusts of 30+. The sim plays every game in calm, dry weather, and wind cuts passing and scoring far more than rain does, so these overs run high. Still a bet; no star, and kept out of parlays and Ace. The game card shows the forecast.
-      <li><span class="pill p-hot">★ Hot</span> on a bet: that bet type (market, stat and side, e.g. "3-pointers unders") has 15+ graded bets and is +9% ROI or better this season, after adjusting for sample size: the record is judged as if 40 breakeven picks were added, so 49–22 counts for more than 9–6.</li>
-      <li><span class="pill p-hot">Big gap</span> on an NBA bet or lean: the sim's win chance is 30+ points above the market's no-vig chance. Through early December these went about 255&ndash;182 (+10% ROI at 1u), positive every week, while smaller edges lost, so since Dec 8 they are the NBA's only bets (half a unit each; big-gap leans are ones past the five-per-game limit or in a skipped group). A stat group inside them that is &minus;5% or worse over 15+ graded is marked <b>weak group</b> and listed last. When the sim projects 26 minutes or fewer on a 45+ pt gap, the card warns that the books may expect a bigger role. Not used for the NFL, where the biggest gaps have lost.</li>
+      <li><span class="pill p-hot">★ Hot</span> (bets): the bet type (market, stat and side, e.g. "3-pointers unders") has 15+ graded and +9% ROI or better this season.
+        <ul><li>Sample-size adjusted: judged as if 40 breakeven picks were added, so 49–22 counts for more than 9–6.</li></ul></li>
       <li><span class="pill p-cold">❄ Cold</span>: 15+ graded and &minus;9% or worse, adjusted the same way. Every ungraded bet also shows its bet type's record, tagged or not.</li>
-      <li><b>Watch list</b> leans: a lean category (the reason it wasn't bet) that is up units over 30+ graded picks. <span class="pill p-hot">★ Top group</span> marks a stat group inside it with 15+ graded and +9% ROI, adjusted the same way.</li>
-      <li><b>Shop</b> under a bet or lean: another of the books in the feed has a better price at the same line, or a better number (a lower line for an over, a higher one for an under). The edge and the graded result still use the listed price, which comes from the book with the lowest vig at the line most books post.</li>
-      <li><b>Close</b> under a graded pick (since Dec 16, 2026): the line and price when it was priced, then where the line closed when the game started, and the fair (no-vig) chance of the pick at the close next to the chance our price implied. When the fair chance at the close is higher than what we paid, we beat the close. Doing that over many picks is the best sign of a real edge; about 2&ndash;3 points short is what the books' cut costs. A closing price that looks better can still mean the market moved against the pick.</li>
-      <li><b>Without &hellip; (out)</b> under a chart (since Dec 16, 2026): when a teammate is out, how the player did this season in games that teammate missed, next to games he played. Green or red says whether that average clears the line for the pick's side. It's context: the books know too, and the sim doesn't fully boost a player's role when a star sits, so a big gap is a reason to doubt the projection.</li>
-      <li>Tags are recalculated after every grading and show only on picks that haven't been graded. They describe the record so far, not a prediction.</li>
+      <li><span class="pill p-hot">Big gap</span> (NBA bets and leans): sim's chance 30+ points above the market's no-vig chance.
+        <ul>
+          <li>Through early December: about 255&ndash;182 (+10% ROI at 1u), positive every week, while smaller edges lost.</li>
+          <li>So since Dec 8 they are the NBA's only bets, at half a unit each.</li>
+          <li>Big-gap leans are ones past the five-per-game limit or in a skipped group.</li>
+          <li><b>Weak group</b>: a stat group inside them at &minus;5% or worse over 15+ graded; listed last.</li>
+          <li>On a 45+ pt gap with 26 or fewer projected minutes, the card warns the books may expect a bigger role.</li>
+          <li>Not used for the NFL, where the biggest gaps have lost.</li>
+        </ul></li>
+      <li><b>Watch list</b> leans: a lean category (the reason it wasn't bet) that is up units over 30+ graded.
+        <ul><li><span class="pill p-hot">★ Top group</span>: a stat group inside it with 15+ graded and +9% ROI, adjusted the same way.</li></ul></li>
+      <li><span class="pill p-open">Hold</span> (NFL): the books posted props for a teammate the sim had no role for, so that team's projections were inflated. Wait on it.</li>
+      <li><span class="pill p-cold">Role?</span> (NFL overs): sim projects more than 1.33&times; the line, often a bigger role than the books give. Still a pick; check his workload.</li>
+      <li>Hold and Role? picks never get a star.</li>
+      <li><span class="pill p-cold">Wind</span> (NFL overs: the total, or a passing / receiving prop): kickoff forecast of 15+ mph sustained or 30+ mph gusts.
+        <ul>
+          <li>The sim plays every game in calm, dry weather, and wind cuts passing and scoring far more than rain, so these overs run high.</li>
+          <li>Still a bet, but no star, and kept out of parlays and Ace. The game card shows the forecast.</li>
+        </ul></li>
+      <li><b>Shop</b>: another book in the feed has a better price at the same line, or a better number (lower line for an over, higher for an under).
+        <ul><li>The edge and the grade still use the listed price: the book with the lowest vig at the line most books post.</li></ul></li>
+      <li><b>Close</b> (graded picks, since Dec 16, 2026): the line and price when priced, then where it closed at the start.
+        <ul>
+          <li>It compares the fair (no-vig) chance at the close with the chance our price implied. Fair higher = we beat the close.</li>
+          <li>Doing that over many picks is the best sign of a real edge; about 2&ndash;3 points short is what the books' cut costs.</li>
+          <li>A closing price that looks better can still mean the market moved against the pick.</li>
+        </ul></li>
+      <li><b>Without &hellip; (out)</b> (under a chart, since Dec 16, 2026): how the player did this season in games a now-out teammate missed, next to games he played.
+        <ul>
+          <li>Green or red: whether that average clears the line for the pick's side.</li>
+          <li>Context only: the books know too, and the sim doesn't fully boost a role when a star sits, so a big gap is a reason to doubt the projection.</li>
+        </ul></li>
+      <li>Tags are recalculated after every grading and show only on ungraded picks. They describe the record so far, not a prediction.</li>
     </ul>
 
     <h3>Paper parlays</h3>
     <p>The <b>Parlays</b> view tests whether pairing leans holds up. It is <b>learning only</b>: the tickets are never bet and never count toward the season record or units.</p>
-    <p>On NBA nights it also tracks <b>long shots</b>: sim same-game parlays (2 to 4 legs), SGP+ (two SGPs) and 3 to 4 leg price-gap tickets, built from every prop the books post. SGPs show a fair price to take at that or longer. Also learning only.</p>
+    <p>On NBA nights it also tracks <b>long shots</b> (also learning only), built from every prop the books post:</p>
+    <ul>
+      <li>Sim same-game parlays (2 to 4 legs), SGP+ (two SGPs) and 3 to 4 leg price-gap tickets.</li>
+      <li>SGPs show a fair price: take it at that or longer.</li>
+    </ul>
     <ul>
       <li>Each slate, the leans on props and totals are paired into <b>2-leg tickets</b>: both legs at the same sportsbook and price, from different games, one leg per player.</li>
-      <li>The sim overrates leans, so each leg's win chance is pulled toward the market's by however much the model has overrated leans before that slate. A ticket needs <b>+10% expected value</b> or better; at most 5 a slate, each lean on one ticket (two before Nov 2, 2026).</li>
+      <li>The sim overrates leans, so each leg's win chance is pulled toward the market's by however much the model has overrated leans before that slate.</li>
+      <li>A ticket needs <b>+10% expected value</b> or better. At most 5 a slate, each lean on one ticket (two before Nov 2, 2026).</li>
       <li><b>NFL:</b> overs tagged <span class="pill p-cold">Role?</span> are left out (since Nov 2, 2026), and so are overs tagged <span class="pill p-cold">Wind</span> (since Nov 13).</li>
       <li>Tickets are graded from the leans' own results. A void leg drops out and the ticket pays on the other one, as sportsbooks do.</li>
       <li><span class="pill p-cat">Rebuilt from ledger</span> slates were built after the fact from leans priced before tracking began, using only results known at the time. They are shown separately from the tracked record.</li>
@@ -586,31 +659,63 @@ th.srt{cursor:pointer;user-select:none}th.srt:hover{color:var(--text)}th.srt.on{
     </div>
 
     <h3>Results</h3>
-    <p>Picks show <span class="pill p-open">pending</span> until graded from the official box score the morning after. Then they show <span class="pill p-win">win</span>, <span class="pill p-loss">loss</span> or <span class="pill p-push">push</span> with units won or lost. Units are figured at the posted price: a win at &minus;110 pays +0.91u, a loss is &minus;1u. NBA bets from Dec 8 are half a unit (+0.45u / &minus;0.5u); leans are always graded at 1u.</p>
+    <ul>
+      <li>Picks show <span class="pill p-open">pending</span> until graded from the official box score the morning after.</li>
+      <li>Then <span class="pill p-win">win</span>, <span class="pill p-loss">loss</span> or <span class="pill p-push">push</span>, with units won or lost.</li>
+      <li>Units are figured at the posted price: a win at &minus;110 pays +0.91u, a loss is &minus;1u.</li>
+      <li>NBA bets from Dec 8 are half a unit (+0.45u / &minus;0.5u). Leans are always graded at 1u.</li>
+    </ul>
 
     <h3 id="hp-sched">When it updates</h3>
     <p>Everything runs on a fixed schedule (Eastern time). A new board usually shows up here 15&ndash;30 minutes after its run starts. Until then the page keeps showing the last board.</p>
     <ul>
       <li><b>NBA picks:</b> weekdays at 2:15 PM. Weekends at 10:55 AM (afternoon games only) and 4:55 PM (the night's games).</li>
-      <li><b>NBA late-news check:</b> every day at 5:58 PM, plus 5:31 PM on Thursdays, Saturdays and Sundays for games that tip at 6 PM (since Dec 8, 2026; the 5:58 check used to finish after those tipped). Game cards with late injury news get re-simmed projections and an amber note.</li>
+      <li><b>NBA late-news check:</b> every day at 5:58 PM, plus 5:31 PM Thu, Sat and Sun for 6 PM tips (since Dec 8, 2026; the 5:58 check used to finish after those tipped).
+        <ul><li>Game cards with late injury news get re-simmed projections and an amber note.</li></ul></li>
       <li><b>NBA results:</b> every morning at 9:35 AM.</li>
       <li><b>NFL picks:</b> Thursday and Monday games at 11:55 AM that day; Sunday's games on Friday at 4:25 PM.</li>
       <li><b>NFL late-news checks:</b> Sunday 11:35 AM and 3:35 PM, and Sunday, Monday and Thursday at 7:35 PM.</li>
       <li><b>NFL results:</b> Monday, Tuesday and Friday mornings at 9:50 AM.</li>
-      <li><b>Daily check</b> (since Dec 10, 2026): after the pricing runs (3:13 PM Monday&ndash;Thursday, 5:43 PM Friday&ndash;Sunday) a check looks for projections far from the books' lines with a clear cause, like a player just back from missed games, and for anything broken on this page. It changes nothing on its own; anything it finds is fixed by hand and noted here.</li>
+      <li><b>Daily check</b> (since Dec 10, 2026): after the pricing runs (3:13 PM Mon&ndash;Thu, 5:43 PM Fri&ndash;Sun).
+        <ul>
+          <li>Looks for projections far from the books' lines with a clear cause (like a player just back from missed games), and for anything broken on this page.</li>
+          <li>It changes nothing on its own; anything it finds is fixed by hand and noted here.</li>
+        </ul></li>
     </ul>
 
     <h3>Using the page</h3>
     <ul>
-      <li><b>NBA / NFL</b> switches leagues. The buttons show each league's season record.</li>
-      <li><b>Slate</b> shows one night (or NFL week) of game cards. Pick a date from the row above the cards. The <b>best picks</b> box (a sidebar on wide screens) gathers that slate's Ace picks, NBA <span class="pill p-hot">Big gap</span> picks, <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans in one list; tap one to jump to its game. On a graded slate it also shows how they did.</li>
-      <li><b>Build</b> solves a parlay to a payout you pick from tonight's props (paper only). Below it, the builder's own nightly slips (2 or 3 legs at +200 to +2500; 4-leg slips were dropped Dec 8 after going 0 for 26) are graded as a record.</li>
+      <li><b>NBA / NFL</b> switches leagues; each button shows that league's season record.</li>
+      <li><b>Slate</b>: one night (or NFL week) of game cards; pick a date from the row above them.
+        <ul>
+          <li><b>Tonight's bets</b> at the top lists the night's staked bets, each with why (sim vs market) and whether it's playable yet.</li>
+          <li>The <b>best picks</b> box (a sidebar on wide screens) gathers Ace picks, NBA <span class="pill p-hot">Big gap</span> picks, <span class="pill p-hot">★ Hot</span> bets and <span class="pill p-hot">★ Top group</span> leans. Tap one to jump to its game. On a graded slate it shows how they did.</li>
+        </ul></li>
+      <li><b>Build</b> solves a parlay to a payout you pick from tonight's props (paper only).
+        <ul><li>Below it, the builder's nightly slips (2 or 3 legs at +200 to +2500) are graded as a record. 4-leg slips were dropped Dec 8 after going 0 for 26.</li></ul></li>
       <li id="hp-ev2" hidden><b>+EV</b> (signed in only) lists the props where a book pays more than the fair price, with the sim's check beside each; see <b>+EV board</b> above.</li>
-      <li><b>Parlays</b> shows the paper parlay tickets (learning only). A ticket the pre-game check finds broken (a leg ruled out, a line moved a point or more against it, or the ticket no longer +EV) is pulled before the games: no win or loss, and no replacement.</li>
-      <li><b>Report</b> is the model's report card: how its win chances compare with the market's and with what actually happened (calibration), how much of its disagreement with the market has paid off (trust weight), closing-line value, the sim's game scores, margins and totals against the finals (next to the market's lines), spread and moneyline leans by how far the sim disagreed with the market, how close the player projections were to the box scores, and the week-by-week trend. It updates after every grading.</li>
-      <li><b>Ledger</b> lists every pick. Filter by bets or leans, by market, and by lean reason; the record for whatever you've filtered shows above the table. Tap any row to jump to its game card.</li>
-      <li>At the top of the Ledger, the <b>calendar</b> colors each night (each week for the NFL) green if it finished up units, red if down, amber if even, and dashed while results are pending; tap one to open that slate. <b>Units over time</b> charts the running total for all picks and for each market or stat; tap a chip to hide or show its line. Both switch between bets and leans.</li>
-      <li>The record at the top right is for the league you have open; switch it between <b>All</b> picks, <b>Bets</b> and <b>Leans</b> (leans graded as 1u each). Type your own unit size in <b>Unit $</b> to see that record in dollars; it stays in your browser only. The season tiles and the NBA / NFL buttons follow the same switch. Links to a slate or the ledger can be shared, and the &#9789; button switches light and dark mode.</li>
+      <li><b>Parlays</b>: the paper parlay tickets (learning only).
+        <ul><li>A ticket the pre-game check finds broken (a leg ruled out, a line moved a point or more against it, or no longer +EV) is pulled before the games: no win or loss, no replacement.</li></ul></li>
+      <li><b>Report</b>: the model's report card, updated after every grading.
+        <ul>
+          <li>Calibration: its win chances vs the market's vs what actually happened.</li>
+          <li>Trust weight (how much of its disagreement with the market has paid off) and closing-line value.</li>
+          <li>The sim's game scores, margins and totals against the finals, next to the market's lines.</li>
+          <li>Spread and moneyline leans by how far the sim disagreed; player projections vs box scores; the week-by-week trend.</li>
+        </ul></li>
+      <li><b>Ledger</b>: every pick. Filter by bets or leans, market, and lean reason; the record for your filter shows above the table. Tap a row to jump to its game card.
+        <ul>
+          <li>The <b>calendar</b> colors each night (week, NFL): green = up units, red = down, amber = even, dashed = pending. Tap one to open that slate.</li>
+          <li><b>Units over time</b> charts the running total for all picks and each market or stat; tap a chip to hide or show its line.</li>
+          <li>Both switch between bets and leans.</li>
+        </ul></li>
+      <li><b>All / Bets / Leans</b> (top right) is one switch for the whole page. The record is for the league you have open; leans are graded as 1u each.
+        <ul>
+          <li>The season tiles, NBA / NFL buttons and the Ledger's Show filter follow it.</li>
+          <li>Bets or Leans also sets the Ledger calendar and the Report card.</li>
+        </ul></li>
+      <li>Type your own unit size in <b>Unit $</b> to see the record in dollars; it stays in your browser only.</li>
+      <li>Links to a slate or the ledger can be shared. The &#9789; button switches light and dark mode.</li>
     </ul>
 
     <p><a href="#" id="inagain">Show the intro again</a></p>
@@ -675,6 +780,39 @@ const un = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + Math.ab
 const sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(1);
 const ucls = v => v > 0 ? 'pos' : v < 0 ? 'neg' : '';
 const rec = r => r ? `${r.w}–${r.l}${r.p ? '–' + r.p : ''}` : '—';
+/* Dec 29: short explanations for the site's jargon. jg(key, label) wraps a word in a dotted span; hover, focus or tap
+   shows the tip in one floating box (#jgtip), so it works inside scrolling tables and on phones. */
+const TIPS = {
+  k: '<b>k</b> = how much the slip builder trusts the sim, from 0 to 1. Each leg\'s chance is the market\'s fair (no-vig) chance pulled toward the sim\'s by k: 0 = market only, 1 = sim only.',
+  clv: '<b>CLV</b> (closing-line value), in points of win chance: above 0 means the market moved toward the pick before the game. Beating the close over many picks is the best sign of a real edge.',
+  trust: '<b>Trust weight</b>: the share of the model\'s disagreement with the market that would have made the best forecast. 0 = ignore the model, 1 = trust it fully.',
+  novig: '<b>No-vig</b>: the market\'s win chance with the sportsbook\'s cut taken out.',
+  gap: '<b>Gap</b>: the sim\'s win chance minus the market\'s no-vig chance, in points. NBA bets need 30+.',
+  lean: '<b>Lean</b>: a pick the sim liked that failed a betting rule. Graded as if 1u were bet, never staked.',
+  unit: '<b>Unit (u)</b>: one standard stake. Type yours in Unit $ to see dollars.'
+};
+const jg = (k, l) => `<span class="jg" tabindex="0" data-jg="${k}">${l}</span>`;
+(() => {
+  let box = null, on = null, at = 0;
+  const hide = () => { if (box) box.hidden = true; on = null; };
+  const show = el => {
+    const t = TIPS[el.dataset.jg]; if (!t) return;
+    if (!box) { box = document.createElement('div'); box.id = 'jgtip'; box.setAttribute('role', 'tooltip'); document.body.appendChild(box); }
+    if (on !== el) at = Date.now();
+    box.innerHTML = t; box.hidden = false; on = el;
+    const r = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    box.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+    box.style.top = (r.bottom + 6 + h > innerHeight - 8 ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  };
+  document.addEventListener('mouseover', e => { const el = e.target.closest && e.target.closest('.jg'); if (el) show(el); else if (on && matchMedia('(hover: hover)').matches) hide(); });
+  document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('.jg'); if (el) show(el); });
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.jg')) hide(); });
+  // tap: toggle, and don't let the tap also press the tile or row the word sits in
+  document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('.jg');
+    if (el) { e.preventDefault(); e.stopPropagation(); on === el && box && !box.hidden && Date.now() - at > 400 ? hide() : show(el); } else hide(); }, true);
+  addEventListener('scroll', hide, {passive: true, capture: true});
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
+})();
 const st = (l, v, s, cls) => `<div class="st"><div class="st-l">${l}</div><div class="st-v ${cls || ''}">${v}</div>${s ? `<div class="st-s">${s}</div>` : ''}</div>`;
 const LEAGUES = {nba: 'NBA', nfl: 'NFL'};
 const NICK = {
@@ -683,7 +821,10 @@ const NICK = {
 };
 const IDX = {}, NIGHT = {}, LEDGER = {}, PARL = {}, PN = {};   // PN: the night picked on the Parlays view, per league
 let PLR = null, PTK = 'all', PTEAM = null;
-let LG = 'nba', VIEW = 'slate', NID = null, FOCUS = null, FILT = {kind: 'all', mkt: 'all', why: 'all'};
+let LG = 'nba', VIEW = 'slate', NID = null, FOCUS = null, FILT = {mkt: 'all', why: 'all'};
+/* Dec 29: the Ledger's Show All / Bets / Leans chips and the header's switch were two states that could disagree (header
+   Bets, table showing leans). FILT.kind now reads and writes the header's KK, so there is one state; see setKind(). */
+Object.defineProperty(FILT, 'kind', {get: () => KK, set: v => { setKind(v); }});
 const nick = t => (NICK[LG] || {})[t] || t;
 const tip = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric', timeZone:'America/New_York'}) + ' · ' + d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) + ' ET'; };
 const clockET = s => { const d = new Date(s); return isNaN(d) ? '' : d.toLocaleTimeString('en-US', {hour:'numeric', minute:'2-digit', timeZone:'America/New_York'}) + ' ET'; };
@@ -1248,6 +1389,46 @@ function minNote(p) {
   const m = p.pmin || +((/in (\d+) minutes/.exec(p.why || p.proj || '') || [])[1] || 0); if (!m || m > 26) return '';
   return `<span class="sub amb">Sim has him at ${m} min; a gap this big usually means the books expect more. Check his role first.</span>`;
 }
+/* Dec 29: the plain answer at the top of a slate. Every staked bet on the night, kept apart from leans, each with a
+   one-line why (sim vs market) and a status: playable, don't play yet (Ace's final check), not playable (late check),
+   in progress, or graded. Leans get one line that says what they are and where to find them. */
+function betsTop(gs, unit) {
+  const now = Date.now(), aceP = {};
+  for (const x of acePicks(gs)) aceP[x.game_id + '|' + x.selection] = x;
+  const tm = t => new Date(t).toLocaleTimeString('en-US', {hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York'});
+  const bets = gs.flatMap(g => g.picks.filter(p => p.kind === 'bet').map(p => ({g, p}))).sort((a, b) => new Date(a.g.tipoff) - new Date(b.g.tipoff) || (gapOf(b.p) || 0) - (gapOf(a.p) || 0));
+  const nl = gs.reduce((a, g) => a + g.picks.filter(p => p.kind !== 'bet').length, 0);
+  const graded = gs.every(g => g.final), night = unit === 'Week' ? 'week' : 'night';
+  const status = ({g, p}) => {
+    if (p.result) return `<span class="pill p-${esc(p.result)}">${esc(p.result)}</span> <span class="u ${ucls(p.units)}">${un(p.units)}</span>`;
+    if (ruledOut(g, p)) return `${OUTPILL} <span class="dim">voids at the book</span>`;
+    const v = p.now && p.now.v, ax = aceP[g.game_id + '|' + p.selection], started = now > new Date(g.tipoff).getTime();
+    if (started) return `<span class="pill p-open">pending</span> <span class="dim">${g.final ? 'final, graded the next morning' : 'in progress, graded the next morning'}</span>`;
+    if (v === 'OUT' || v === 'FLIPPED' || v === 'HOLD' || p.hold) return `<span class="pill p-cold">not playable</span> <span class="neg">${p.hold && !v ? 'on hold: wait on it' : 'late check: ' + esc(v.toLowerCase())}</span>`;
+    if (ax && ax.pending) return `<span class="pill p-open">pending</span> <span class="dim">final after the ${esc(tm(ax.check_at))} ET check, don't play yet</span>`;
+    const at = p.now && p.now.at ? tm(p.now.at) : '';
+    if (v === 'WEAKER') return `<span class="pill p-open">playable</span> <span class="amb">edge weaker at the ${esc(at)} check</span>`;
+    if (v) return `<span class="pill p-win">playable</span> <span class="dim">passed the ${esc(at)} ET check &middot; tips ${esc(tm(g.tipoff))} ET</span>`;
+    return `<span class="pill p-open">pending</span> <span class="dim">late-news check before tip &middot; tips ${esc(tm(g.tipoff))} ET</span>`;
+  };
+  const why = p => {
+    const gp = gapOf(p), mk = p.book_p;
+    const base = p.model_p != null && mk != null ? `sim <b>${Math.round(p.model_p * 100)}%</b> vs market ${Math.round(mk * 100)}%${gp != null ? ` (<b class="pos">+${Math.round(gp * 100)} pts</b>)` : ''}` : '';
+    const pr = p.market === 'prop' && p.proj != null && typeof p.proj === 'number' ? `projects ${p.proj} vs the ${esc(p.line)} line` : '';
+    return [base, pr].filter(Boolean).join(' &middot; ') || esc(p.why || '');
+  };
+  const row = x => `<button type="button" class="sp-r" data-g="${esc(x.g.game_id)}"><b>${esc(x.p.selection)}</b><span class="pr">${odds(x.p.price)}</span>
+    <span class="sub">${esc(x.g.away)} @ ${esc(x.g.home)} &middot; <span class="bk">${esc(x.p.book)}</span> &middot; ${esc(stakeNote(x.g).replace(/ each$/, ''))}</span>
+    <span class="sub tb-why">Why: ${why(x.p)}</span><span class="sub tb-st">${status(x)}</span></button>`;
+  const head = graded ? `Bets on this ${night}` : unit === 'Week' ? "This week's bets" : "Tonight's bets";
+  const stake = bets.length ? stakeNote(bets[0].g) : '';
+  return `<section class="tbets" aria-label="${esc(head)}">
+    <div class="sp-t">${head}<span>${bets.length} bet${bets.length === 1 ? '' : 's'}</span></div>
+    <div class="sp-n">The picks that passed every staking rule${stake ? `, ${esc(stake)}` : ''}. Why = the sim's win chance vs the market's ${jg('novig', 'no-vig')} chance; the ${jg('gap', 'gap')} is the edge. Tap one to open its game.</div>
+    ${bets.length ? `<div class="sp-l">${bets.map(row).join('')}</div>` : `<div class="sp-n"><b>No bets ${graded ? 'on this ' + night : unit === 'Week' ? 'this week' : 'tonight'}.</b> Some ${night}s have none${LG === 'nfl' ? ' (NFL staking is paused since Dec 8, 2026)' : ''}.</div>`}
+    ${nl ? `<div class="sp-n tb-lean">Plus <b>${nl} ${jg('lean', 'lean' + (nl === 1 ? '' : 's'))}</b>: tracked at 1u, <b>not bets</b>. The strongest are under ★ below; every one is in its game card.</div>` : ''}
+  </section>`;
+}
 function spots(gs, unit) {
   const rows = {bet: [], lean: []};
   for (const g of gs) for (const p of g.picks) { if (ruledOut(g, p)) continue; const st = starOf(p); if (st) rows[p.kind].push({g, p, st}); }
@@ -1402,13 +1583,14 @@ function runBar(idx) {
 }
 
 async function renderSlate() {
-  const idx = IDX[LG];
+  const g0 = GEN, idx = IDX[LG];
   if (!idx.nights.length) { $('view').innerHTML = `<div class="empty">No ${LEAGUES[LG]} games priced yet.</div>`; return; }
   if (!NID || !idx.nights.some(n => n.id === NID)) NID = idx.nights[0].id;
   const key = LG + '/' + NID;
   if (!NIGHT[key]) NIGHT[key] = await getJSON(`sim/${LG}/${NID}.json`);
   try { if (!LEDGER[LG]) LEDGER[LG] = await getJSON(`sim/${LG}/ledger.json`); formAt(LG, NID); } catch (e) {}
   try { if (!(LG in ACEJ)) ACEJ[LG] = await getJSON(`sim/${LG}/ace.json`); } catch (e) { ACEJ[LG] = null; }
+  if (g0 !== GEN) return;   // a newer tab/night click started while this loaded
   const data = NIGHT[key], gs = data.games, r = data.record;
   let nb = 0, nl = 0;
   for (const g of gs) for (const p of g.picks) p.kind === 'bet' ? nb++ : nl++;
@@ -1417,6 +1599,7 @@ async function renderSlate() {
     ${runBar(idx)}
     <div class="fbar" id="nights" role="group" aria-label="Choose a ${unit.toLowerCase()}"><span class="f-lab">${unit}</span>${idx.nights.map(n => `<button type="button" class="fb${n.id === NID ? ' on' : ''}" data-n="${esc(n.id)}" aria-pressed="${n.id === NID}">${esc(n.label)}</button>`).join('')}</div>
     <div class="stats">${st('Games', gs.length) + st('Bets', nb) + st('Leans', nl) + st(unit + ' W–L', rec(r), r ? '' : 'graded the next morning') + st(unit + ' units', r ? un(r.units) : '—', '', r ? ucls(r.units) : '')}</div>
+    ${gs.length ? betsTop(gs, unit) : ''}
     ${nb + nl ? spots(gs, unit) : ''}
     ${gs.some(g => !g.final) ? legend() : ''}
     ${gameStrip(gs)}
@@ -1436,7 +1619,9 @@ async function renderSlate() {
 /* L5/L10/L15 on ledger and player-page rows (Nov 16): loads that night's file on tap (games before that night) */
 const ldgHt = r => r.market === 'prop' && r.player && HSTAT[r.stat] && r.game_id ? `<span class="sub"><span class="ht" role="button" tabindex="0" data-hsel="${esc(r.game_id + '~' + r.selection)}">&#9656; L5/L10/L15</span></span>` : '';
 async function renderLedger() {
+  const g0 = GEN;
   if (!LEDGER[LG]) LEDGER[LG] = await getJSON(`sim/${LG}/ledger.json`);
+  if (g0 !== GEN) return;
   formAt(LG, null);
   const all = LEDGER[LG].rows;
   const rowTag = r => { if (r.result) return ''; formAt(LG, r.night);
@@ -1474,7 +1659,7 @@ async function renderLedger() {
   const pick = e => { const b = e.target.closest('button[data-g]'); if (!b) return; FILT[b.dataset.g] = b.dataset.v; FILT.lim = 150;
     if (b.dataset.g === 'why' && b.dataset.v !== 'all') FILT.kind = 'lean';           // a reason only applies to leans
     if (b.dataset.g === 'kind' && b.dataset.v === 'bet') FILT.why = 'all';
-    renderLedger(); };
+    renderTop(); renderLedger(); };
   $('lf').onclick = pick; $('lf2').onclick = pick;
   if ($('lmore')) $('lmore').onclick = () => { const y = scrollY; FILT.lim = LIM + 300; renderLedger().then(() => scrollTo(0, y)); };
   renderResults();
@@ -1524,7 +1709,9 @@ function wireSearch() {
   q.onfocus = () => { if (q.value) show(); };
 }
 async function renderPlayer() {
+  const g0 = GEN;
   if (!LEDGER[LG]) LEDGER[LG] = await getJSON(`sim/${LG}/ledger.json`);
+  if (g0 !== GEN) return;
   const mine = LEDGER[LG].rows.filter(r => r.player === PLR);
   const teams = [...new Set(mine.map(r => r.team).filter(Boolean))];
   const back = `<a class="fb" href="#${LG}/ledger" style="justify-self:start;text-decoration:none">&larr; Ledger</a>`;
@@ -1686,7 +1873,7 @@ function renderResults() {
         <div class="lchips">${chips}</div>${chart(sr, CW)}
         <div class="cnote">Tap a market to hide or show its line. Hover or tap the chart for that ${unitW}'s running totals.</div></div>
     </div>`;
-  el.querySelector('.seg').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === RES.kind) return; RES.kind = b.dataset.k; RES.hide = {}; renderResults(); };
+  el.querySelector('.seg').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === RES.kind) return; setKind(b.dataset.k); RES.hide = {}; renderTop(); renderResults(); };
   el.querySelectorAll('button.dy').forEach(b => b.onclick = () => { NID = b.dataset.n; FOCUS = null; VIEW = 'slate'; go(); window.scrollTo({top: 0}); });
   el.querySelectorAll('.cnav button').forEach(b => b.onclick = () => { if (b.dataset.mo) { RES.mo = b.dataset.mo; renderResults(); } });
   el.querySelectorAll('.lchip').forEach(b => b.onclick = () => { RES.hide[b.dataset.s] = !RES.hide[b.dataset.s]; renderResults(); });
@@ -1820,9 +2007,12 @@ function altSection(night) {
   return head + `<div class="al-list">${vis.map(card).join('')}</div>${G.length > 15 || G.some(g => g.rs.length > 4) ? `<button type="button" class="tbtn" id="altall" style="margin-top:8px">${showAll ? 'Show the top 15' : `Show all ${G.length} players and rungs`}</button>` : ''}</div>`;
 }
 async function renderParlays() {
-  if (!PARL[LG]) { try { PARL[LG] = await getJSON(`sim/${LG}/parlays.json`); } catch (e) { PARL[LG] = null; } }
-  if (!(LG in SGP)) { try { SGP[LG] = await getJSON(`sim/${LG}/sgp.json`); } catch (e) { SGP[LG] = null; } }
-  if (LG === 'nba' && ALT.d === undefined) { try { ALT.d = await getJSON('sim/nba/alt.json'); } catch (e) { ALT.d = null; } }
+  const g0 = GEN, lg = LG;   // Dec 29: the three files load side by side (they used to load one after another)
+  await Promise.all([
+    PARL[lg] ? null : getJSON(`sim/${lg}/parlays.json`).then(d => { PARL[lg] = d; }, () => { PARL[lg] = null; }),
+    lg in SGP ? null : getJSON(`sim/${lg}/sgp.json`).then(d => { SGP[lg] = d; }, () => { SGP[lg] = null; }),
+    lg === 'nba' && ALT.d === undefined ? getJSON('sim/nba/alt.json').then(d => { ALT.d = d; }, () => { ALT.d = null; }) : null]);
+  if (g0 !== GEN) return;
   const d = PARL[LG];
   if (!d) { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">No ${LEAGUES[LG]} paper parlays yet.</div>`; return; }
   const tr = d.record.tracked, bf = d.record.backfill;
@@ -1841,6 +2031,7 @@ async function renderParlays() {
   if (!PN[LG] || !lab[PN[LG]]) PN[LG] = nights[0] || null;
   const cur = PN[LG];
   await loadFinals([...(by[cur] || []), ...((SGP[LG] || {tickets: []}).tickets.filter(t => t.slate === cur))].flatMap(t => t.legs));
+  if (g0 !== GEN) return;
   const bar = nights.length ? `<div class="fbar" id="pnights" role="group" aria-label="Choose a ${unit}"><span class="f-lab">${LG === 'nfl' ? 'Day' : 'Night'}</span>${nights.map(n => `<button type="button" class="fb${n === cur ? ' on' : ''}" data-n="${esc(n)}" aria-pressed="${n === cur}">${esc(lab[n].replace(/^Week \d+ · /, ''))}</button>`).join('')}</div>` : '';
   const sections = d.slates.filter(s => s.id === cur).map(s => {
     const ts = by[s.id] || [], r = s.record;
@@ -2141,7 +2332,9 @@ async function bLoad() {                  // builder.json, shared by Build and t
   }
 }
 async function renderBuild() {
+  const g0 = GEN;
   await bLoad();
+  if (g0 !== GEN) return;
   const d = BLD.d;
   if (!d) { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The slip builder starts with the next pricing run.</div>`; return; }
   const c = d.current, legs = bLegs();
@@ -2149,7 +2342,7 @@ async function renderBuild() {
   $('season').innerHTML = st(LG === 'nfl' ? 'This slate' : 'Tonight', c ? `${c.games.length} game${c.games.length === 1 ? '' : 's'}` : '—', c ? `${legs.length} legs still to ${LG === 'nfl' ? 'kick off' : 'tip'} · ${esc(shortDate(c.slate + 'T12:00:00-05:00'))}` : 'built after pricing')
     + st('Builder record', rec(R), R.graded ? `${R.w} hit · ${R.expected.toFixed(1)} expected` : 'paper, from ' + shortDate(d.live_from + 'T12:00:00-05:00'))
     + st('Units', un(R.units), '1u per slip', ucls(R.units))
-    + st('Trust in the sim', c ? c.k.toFixed(2) : '—', 'k: how far legs move off the market')
+    + st('Trust in the sim', c ? c.k.toFixed(2) : '—', `${jg('k', 'k')}: how far legs move off the market`)
     + st('Books', '5', 'DK · FD · MGM · CZR · ESPN BET');
   const ch = (g, v, l, on) => `<button type="button" class="fb${on ? ' on' : ''}" data-bg="${g}" data-bv="${v}" aria-pressed="${!!on}">${l}</button>`;
   const books = c ? [...new Set(c.legs.flatMap(l => Object.keys(l.prices)))].sort() : [];
@@ -2335,7 +2528,9 @@ function evRecord(R, now) {
 }
 async function renderEV() {
   if (LG !== 'nba') { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The +EV board is NBA only for now (NFL staking is paused).</div>`; return; }
+  const g0 = GEN;
   await bLoad();
+  if (g0 !== GEN) return;
   const d = BLD.d, c = d && d.current;
   if (!c) { $('season').innerHTML = ''; $('view').innerHTML = `<div class="empty">The +EV board fills in after the next pricing run.</div>`; return; }
   const legs = evLegs(), my = evBooks(), q = EV.q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -2400,6 +2595,7 @@ async function renderEV() {
 const REP = {}, RK = {kind: 'bet'};
 const pc = v => v == null ? '—' : Math.round(v * 100) + '%';
 async function renderReport() {
+  const g0 = GEN;
   if (!(LG in REP)) { try { REP[LG] = await getJSON(`sim/${LG}/report.json`); } catch (e) { REP[LG] = null; } }
   const d = REP[LG];
   if (!d) { $('view').innerHTML = `<div class="empty">The ${LEAGUES[LG]} report card is built after the next grading.</div>`; return; }
@@ -2416,8 +2612,8 @@ async function renderReport() {
     verdict += c.n ? ` Closing-line value: <b>${c.avg > 0 ? '+' : ''}${c.avg.toFixed(1)}</b> pts on average; ${c.beat} of ${c.n} beat the close.` : ' Closing-line value starts with the Oct 30 games.';
   }
   const tiles = v ? st('Model said', pc(v.model), 'average win chance') + st('Market said', pc(v.market), 'no-vig, same picks') + st('Actually won', pc(v.actual), `${v.n} graded, pushes out`, v.actual >= v.market ? 'pos' : 'neg')
-    + st('Trust weight', v.trust.toFixed(2), '0 = ignore model · 1 = trust it', v.trust >= .5 ? 'pos' : v.trust === 0 ? 'neg' : '')
-    + st('CLV', c.n ? (c.avg > 0 ? '+' : '') + c.avg.toFixed(1) : '—', c.n ? `${c.beat}/${c.n} beat the close` : 'from Oct 30 games', c.n ? ucls(c.avg) : '') : '';
+    + st(jg('trust', 'Trust weight'), v.trust.toFixed(2), '0 = ignore model · 1 = trust it', v.trust >= .5 ? 'pos' : v.trust === 0 ? 'neg' : '')
+    + st(jg('clv', 'CLV'), c.n ? (c.avg > 0 ? '+' : '') + c.avg.toFixed(1) : '—', c.n ? `${c.beat}/${c.n} beat the close` : 'from Oct 30 games', c.n ? ucls(c.avg) : '') : '';
   const X = p => `${Math.max(0, Math.min(100, p * 100))}%`;
   const cal = k.calibration.map(b => `<div class="rc-row"${b.n < 10 ? ' style="opacity:.45"' : ''}><span class="bk">${esc(b.bucket)}</span>
       <div class="rc-tr" role="img" aria-label="${esc(b.bucket)}: model ${pc(b.model)}, market ${pc(b.market)}, won ${pc(b.actual)}"><s style="left:50%"></s><i class="k" style="left:${X(b.market)}"></i><i class="m" style="left:${X(b.model)}"></i><i class="a" style="left:${X(b.actual)}"></i></div>
@@ -2433,6 +2629,7 @@ async function renderReport() {
   /* Dec 6: props by how far the sim's chance was above the market's (bets and leans at their units, leans 1u), season and
      the last 21 days. Shows where the model has paid: in the NBA the 7-20 pt band (most staked bets) lost and 30+ won. */
   if (!LEDGER[LG]) { try { LEDGER[LG] = await getJSON(`sim/${LG}/ledger.json`); } catch (e) {} }
+  if (g0 !== GEN) return;
   const EB = [[.07, .10, '7–10 pts'], [.10, .16, '10–16 pts'], [.16, .20, '16–20 pts'], [.20, .30, '20–30 pts'], [.30, 2, '30+ pts']];
   const lrows = ((LEDGER[LG] || {}).rows || []).filter(r => r.result && r.market === 'prop' && r.model_p != null && r.book_p != null);
   const lastN = lrows.reduce((m, r) => r.night > m ? r.night : m, ''), cut = lastN ? new Date(new Date(lastN + 'T12:00:00Z') - 20 * 864e5).toISOString().slice(0, 10) : '';
@@ -2467,17 +2664,17 @@ async function renderReport() {
       <div class="rc-cal">${cal}</div>
       <div class="cnote">Each row is a range of the model's win chance, with picks grouped by it. A well-calibrated model has the green dot on top of the model dot. When green sits nearer the market dot, the market was right and the model was overconfident. Faded rows have fewer than 10 picks.</div></div>
     <div class="pan"><div class="pan-h"><span class="pan-t">Week by week</span><span class="cnote">is it getting better?</span></div>
-      ${tw('<th>Week</th><th class="r">Picks</th><th class="r">Won</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Units</th><th class="r hm">CLV</th>', wk)}</div>
+      ${tw(`<th>Week</th><th class="r">Picks</th><th class="r">Won</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Units</th><th class="r hm">${jg('clv', 'CLV')}</th>`, wk)}</div>
     ${ebPan}
     ${gr ? `<div class="pan"><div class="pan-h"><span class="pan-t">By bet type</span><span class="cnote">10+ graded, best to worst</span></div>
-      ${tw('<th>Group</th><th class="r">Record</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Won</th><th class="r">Units</th><th class="r hm">Trust</th>', gr)}</div>` : ''}
+      ${tw(`<th>Group</th><th class="r">Record</th><th class="r hm">Model</th><th class="r hm">Market</th><th class="r">Won</th><th class="r">Units</th><th class="r hm">${jg('trust', 'Trust')}</th>`, gr)}</div>` : ''}
     ${gamesPan}${sidesPan}
     ${pr ? `<div class="pan"><div class="pan-h"><span class="pan-t">Projections vs box scores</span><span class="cnote">every simulated player who played</span></div>
       ${tw('<th>Stat</th><th class="r hm">Players</th><th class="r">Avg actual</th><th class="r">Avg miss</th><th class="r">Bias</th>', pr)}
       ${fl.map(p => `<div class="rc-flag">Flag: ${esc(p.stat)} projected ${Math.abs(p.bias).toFixed(1)} too ${p.bias > 0 ? 'high' : 'low'} on average (${Math.round(Math.abs(p.bias) / p.avg_actual * 100)}% of the actual)</div>`).join('')}
       <div class="cnote">Bias is projected minus actual: positive means the sim projects too high. A small bias with poor calibration means the averages are right but the model is too sure of them.</div></div>` : ''}
     <div class="dim" style="font-size:11.5px">Leans are graded as 1u each at their price. <b>Trust weight</b>: the share of the model's disagreement with the market that would have made the best forecast. <b>CLV</b>: closing-line value, in points of win chance; above 0 means the market moved toward the pick before the game. Updated after every grading; read the trend, not one week. Built ${esc(shortDate(d.generated))}.</div></div>`;
-  $('view').querySelector('.seg').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === RK.kind) return; RK.kind = b.dataset.k; renderReport(); };
+  $('view').querySelector('.seg').onclick = e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === RK.kind) return; setKind(b.dataset.k); renderTop(); renderReport(); };
 }
 
 /* ---------- shell ---------- */
@@ -2535,7 +2732,11 @@ function renderSeason() {
    kept in this browser only, and turns units into dollars for them. The site itself never shows real stakes. */
 let KK = 'bet', USZ = '100';   // default $100 units like ace.html (Nov 16: a grey placeholder looked filled in but showed $—)
 try { const s = JSON.parse(localStorage.getItem('simk') || '{}'); if (['all', 'bet', 'lean'].includes(s.k)) KK = s.k; if (s.u) USZ = String(s.u); } catch (e) {}
+if (KK !== 'all') { RES.kind = KK; RK.kind = KK; }   // the calendar and report card open on the header's choice
 const saveK = () => { try { localStorage.setItem('simk', JSON.stringify({k: KK, u: USZ})); } catch (e) {} };
+/* one All / Bets / Leans state for the whole page: the header switch, the Ledger's Show chips, and (when it is Bets or Leans)
+   the Results-by-night and Report card Bets / Leans switches, which have no All. */
+function setKind(k) { if (!['all', 'bet', 'lean'].includes(k)) return; KK = k; if (k !== 'all') { RES.kind = k; RK.kind = k; } saveK(); }
 const money = v => { const d = Math.abs(v) < 100 ? 2 : 0; return (v < 0 ? '−' : v > 0 ? '+' : '') + '$' + Math.abs(v).toLocaleString('en-US', {maximumFractionDigits: d, minimumFractionDigits: d}); };
 function renderKpis() {
   let w = 0, ls = 0, p = 0, u = 0;
@@ -2552,7 +2753,9 @@ function renderKpis() {
 }
 $('k-sz').value = USZ;
 $('k-sz').addEventListener('input', e => { USZ = e.target.value.slice(0, 9); saveK(); renderKpis(); });
-$('k-kind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === KK) return; KK = b.dataset.k; saveK(); renderTop(); });
+$('k-kind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b || b.dataset.k === KK) return; setKind(b.dataset.k);
+  if (b.dataset.k === 'bet') FILT.why = 'all';   // a lean reason only applies to leans
+  if (VIEW === 'ledger' || VIEW === 'report') go(); else renderTop(); });
 /* wrap every chip row (.fbar) in the view with scroll arrows; state updates on scroll / resize */
 function srowState(w) { const r = w.querySelector('.fbar'); if (!r) return; const o = r.scrollWidth > r.clientWidth + 2;
   w.classList.toggle('ovf', o); w.classList.toggle('st', r.scrollLeft <= 2); w.classList.toggle('en', r.scrollLeft + r.clientWidth >= r.scrollWidth - 2);
@@ -2572,10 +2775,17 @@ function srows() {
 new MutationObserver(() => srows()).observe(document.getElementById('view'), {childList: true, subtree: true});
 addEventListener('resize', () => document.querySelectorAll('.srow').forEach(srowState));
 
+/* Dec 29 fix: switching tabs left the old view on screen while the new one's files loaded, and a slow render that
+   finished late (Parlays) could paint over the tab clicked after it. Each go() now bumps GEN; renders check it after
+   every await and stop if a newer go() started, and a view that is still loading after 150 ms shows "Loading…". */
+let GEN = 0, SHOWN = null;
 async function go() {
+  const g = ++GEN, vk = LG + '/' + VIEW;
   writeHash(); renderTop(); boardNote();
-  try { await (VIEW === 'slate' ? renderSlate() : VIEW === 'parlays' ? renderParlays() : VIEW === 'build' ? renderBuild() : VIEW === 'ev' ? renderEV() : VIEW === 'report' ? renderReport() : VIEW === 'player' ? renderPlayer() : renderLedger()); writeHash(); }
-  catch (e) { $('view').innerHTML = '<div class="empty">This couldn’t load. Refresh to try again.</div>'; }
+  const lt = vk !== SHOWN ? setTimeout(() => { if (g === GEN) { $('view').innerHTML = '<div class="empty">Loading&hellip;</div>'; if (VIEW === 'parlays' || VIEW === 'build' || VIEW === 'ev') $('season').innerHTML = ''; } }, 150) : 0;
+  try { await (VIEW === 'slate' ? renderSlate() : VIEW === 'parlays' ? renderParlays() : VIEW === 'build' ? renderBuild() : VIEW === 'ev' ? renderEV() : VIEW === 'report' ? renderReport() : VIEW === 'player' ? renderPlayer() : renderLedger()); if (g === GEN) { SHOWN = vk; writeHash(); } }
+  catch (e) { if (g === GEN) $('view').innerHTML = '<div class="empty">This couldn’t load. Refresh to try again.</div>'; }
+  finally { clearTimeout(lt); }
 }
 $('leagues').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === LG) return; LG = b.dataset.l; NID = null; FOCUS = null; if (VIEW === 'player') VIEW = 'ledger'; go(); });
 document.querySelector('.vw').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b) return; VIEW = b.dataset.v; FOCUS = null; go(); });
